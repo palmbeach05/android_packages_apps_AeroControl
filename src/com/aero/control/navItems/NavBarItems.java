@@ -1,7 +1,6 @@
 package com.aero.control.navItems;
 
 import android.content.Context;
-import android.os.Build;
 import com.aero.control.R;
 import java.util.ArrayList;
 
@@ -34,9 +33,6 @@ public class NavBarItems {
         addItem(new PreferenceItem(R.string.slider_gpu_settings, R.drawable.gpu));
         addItem(new PreferenceItem(R.string.slider_memory_settings, R.drawable.memory));
         addItem(new PreferenceItem(R.string.slider_misc_settings, R.drawable.mixer));
-        if (Build.MODEL.equals("MB525") || Build.MODEL.equals("MB526") || Build.MODEL.equals("DROIDX")) {
-            addItem(new PreferenceItem(R.string.slider_defy_parts, R.drawable.gear));
-        }
         addItem(new PreferenceItem(R.string.slider_backup_restore, R.drawable.update));
         addItem(new PreferenceItem(R.string.slider_profile, R.drawable.profile));
         addItem(new PreferenceItem(R.string.slider_app_monitor, R.drawable.appmonitor));
