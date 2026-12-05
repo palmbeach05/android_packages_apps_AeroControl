@@ -405,11 +405,8 @@ public class ProfileFragment extends PreferenceFragment {
     }
 
     private void showProfileDeletedToast() {
-        String theme = ThemeHelper.getTheme(this.mContext);
-        int themeResource = ThemeHelper.THEME_DARK.equals(theme)
-                ? R.style.AeroTheme_Dark
-                : ThemeHelper.THEME_SYSTEM.equals(theme) ? R.style.AeroTheme_System : R.style.AeroTheme;
-        Context themedContext = new ContextThemeWrapper(this.mContext, themeResource);
+        Context themedContext = new ContextThemeWrapper(
+                this.mContext, ThemeHelper.getThemeResource(this.mContext));
         View toastView = LayoutInflater.from(themedContext).inflate(R.layout.profile_deleted_toast, null);
         Toast toast = new Toast(this.mContext);
         toast.setDuration(Toast.LENGTH_SHORT);

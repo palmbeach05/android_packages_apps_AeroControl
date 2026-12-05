@@ -254,7 +254,7 @@ public class NavigationDrawerHelper {
                     int drawerTextSelector;
                     if (ThemeHelper.THEME_SYSTEM.equals(this.currentTheme) && Build.VERSION.SDK_INT >= 21) {
                         drawerTextSelector = R.drawable.textview_drawer_system;
-                    } else if (ThemeHelper.THEME_DARK.equals(this.currentTheme)) {
+                    } else if (ThemeHelper.isDarkThemeInUse(getContext())) {
                         drawerTextSelector = R.drawable.textview_drawer_dark;
                     } else {
                         drawerTextSelector = R.drawable.textview_drawer;

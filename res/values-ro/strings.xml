@@ -223,7 +223,7 @@
     <string name="aero_settings">Setări</string>
     <string name="app_theme_dark">Întunecat - Fundal întunecat cu bară de acțiune neagră</string>
     <string name="app_theme_light">Light - Light Holo cu accent albastru</string>
-    <string name="app_theme_system">Sistem - Utilizează tema Material a dispozitivului dvs</string>
+    <string name="app_theme_system">Sistem - Urmează tema dispozitivului dvs.</string>
     <string name="pref_category_application">Aplicație</string>
     <string name="pref_category_per_app_profiles">Profiluri per aplicație</string>
     <string name="pref_app_theme">Tema aplicației</string>

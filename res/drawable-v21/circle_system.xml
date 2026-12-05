@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tooltip bubble for the System theme (API 21+). Both colors come from the
+    platform theme, so it follows a framework overlay or night mode like the
+    rest of AeroTheme.System.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="?android:attr/colorButtonNormal"/>
+            <corners android:radius="2dp"/>
+        </shape>
+    </item>
+    <item
+        android:left="1px"
+        android:right="1px"
+        android:bottom="2dp">
+        <shape android:shape="oval">
+            <solid android:color="?android:attr/colorBackground"/>
+            <corners android:radius="2dp"/>
+        </shape>
+    </item>
+</layer-list>

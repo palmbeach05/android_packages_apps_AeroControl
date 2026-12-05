@@ -223,7 +223,7 @@
     <string name="aero_settings">הגדרות</string>
     <string name="app_theme_dark">כהה - רקע כהה עם פס פעולה שחור</string>
     <string name="app_theme_light">Light - Light Holo עם מבטא כחול</string>
-    <string name="app_theme_system">מערכת - משתמש בנושא החומר של המכשיר שלך</string>
+    <string name="app_theme_system">מערכת - עוקב אחר ערכת הנושא של המכשיר שלך</string>
     <string name="pref_category_application">בַּקָשָׁה</string>
     <string name="pref_category_per_app_profiles">פרופילים לכל אפליקציה</string>
     <string name="pref_app_theme">ערכת נושא לאפליקציה</string>

@@ -220,7 +220,7 @@ public class CheckBox extends CustomView {
             this.forceReDraw = false;
             this.mOpt = new BitmapFactory.Options();
             this.mOpt.inPreferredConfig = Bitmap.Config.RGB_565;
-            setBackgroundResource(ThemeHelper.THEME_DARK.equals(ThemeHelper.getTheme(context)) ? R.drawable.background_checkbox_uncheck_dark : R.drawable.background_checkbox_uncheck);
+            setBackgroundResource(getUncheckedBackground(context));
             this.mOpt.inScaled = false;
             this.sprite = BitmapFactory.decodeResource(context.getResources(), R.drawable.sprite_check, this.mOpt);
         }
@@ -233,7 +233,24 @@ public class CheckBox extends CustomView {
                 shape.setColor(CheckBox.this.backgroundColor);
                 return;
             }
-            setBackgroundResource(ThemeHelper.THEME_DARK.equals(ThemeHelper.getTheme(getContext())) ? R.drawable.background_checkbox_uncheck_dark : R.drawable.background_checkbox_uncheck);
+            setBackgroundResource(getUncheckedBackground(getContext()));
+        }
+
+        /**
+         * Resolves the unchecked background. The System theme draws the outline with the
+         * platform's secondary text color so it follows a themed ROM; the fixed palettes
+         * keep their own greys.
+         *
+         * @param context the context whose theme should be used
+         * @return the drawable resource for an unchecked box
+         */
+        private int getUncheckedBackground(Context context) {
+            if (ThemeHelper.isSystemThemeInUse(context)) {
+                return R.drawable.background_checkbox_uncheck_system;
+            }
+            return ThemeHelper.isDarkThemeInUse(context)
+                    ? R.drawable.background_checkbox_uncheck_dark
+                    : R.drawable.background_checkbox_uncheck;
         }
 
         private void drawRect() {
