@@ -14,7 +14,6 @@
     <string name="disabled">Dezactivat</string>
     <string name="dont_show_again">Nu mai arăta asta</string>
     <string name="enabled">Activat</string>
-    <string name="folder_empty">Folderul este gol</string>
     <string name="got_it">Am înţeles</string>
     <string name="maybe_later">Poate mai târziu</string>
     <string name="minute">Minut</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">Nivelul API</string>
     <string name="overview_architecture">Arhitectură</string>
     <string name="overview_kernel">Nucleu</string>
-    <string name="overview_cpu_governor">Guvernator CPU:</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">Baterie</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -97,9 +95,8 @@
     <string name="current_cpu_speed">Frecvența procesorului:</string>
     <string name="current_governor">Guvernator:</string>
     <string name="current_governor_index">Guvernator %1$d:</string>
-    <string name="current_governor_cluster">Guvernator (CPU %1$s):</string>
     <string name="current_gpu_speed">Frecvența GPU:</string>
-    <string name="current_io_governor">I/O-Scheduler:</string>
+    <string name="current_io_governor">Planificator I/O:</string>
     <string name="kernel_version">Nucleu:</string>
 
     <!-- ========================================================= -->
@@ -164,7 +161,7 @@
     <!-- ========================================================= -->
     <!-- Memory & Virtual Machine Settings                        -->
     <!-- ========================================================= -->
-    <string name="io_scheduler">IO Scheduler</string>
+    <string name="io_scheduler">Planificator IO</string>
     <string name="pref_dalvik_settings">Setări VM</string>
     <string name="pref_dalvik_settings_heading">Mașină virtuală</string>
     <string name="pref_dalvik_settings_summary">Modificați parametrii mașinii virtuale.</string>
@@ -206,7 +203,7 @@
     <string name="pref_display_color_summary">Reglați culoarea afișajului aici.</string>
     <string name="pref_doubletaptowake">Doubletap2Wake</string>
     <string name="pref_doubletaptowake_summary">Treziți-vă dispozitivul cu un gest de atingere dublă.</string>
-    <string name="pref_multitouch">Multitouch-Points</string>
+    <string name="pref_multitouch">Puncte multitouch</string>
     <string name="pref_multitouch_summary">Numărul de puncte multitouch.</string>
     <string name="pref_sweeptowake">Sweep2Wake</string>
     <string name="pref_sweeptowake_summary">Este posibil să vă descărcați bateria puțin mai mult decât de obicei.</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">RAM liberă</string>
     <string name="pref_reset_stats_for_app">Sigur doriți să resetați statisticile pentru această aplicație?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Temperatură</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

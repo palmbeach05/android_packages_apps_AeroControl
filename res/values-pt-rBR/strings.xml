@@ -5,7 +5,7 @@
     <!-- Application / Brand / Global UI Actions                    -->
     <!-- ========================================================= -->
     <string name="add">Adicionar</string>
-    <string name="aero_continue">Continue</string>
+    <string name="aero_continue">Continuar</string>
     <string name="app_name">Aero Control</string>
     <string name="apply">Candidatar-se</string>
     <string name="average">Média.</string>
@@ -14,7 +14,6 @@
     <string name="disabled">Deficientes</string>
     <string name="dont_show_again">Não mostre isso de novo</string>
     <string name="enabled">Ativado</string>
-    <string name="folder_empty">A pasta está vazia</string>
     <string name="got_it">Entendi</string>
     <string name="maybe_later">Talvez mais tarde</string>
     <string name="minute">Minuto</string>
@@ -49,7 +48,7 @@
     <string name="slider_misc_settings">Configurações diversas</string>
     <string name="slider_overview">Visão geral</string>
     <string name="overview_section_system">Sistema</string>
-    <string name="overview_section_performance">Performance</string>
+    <string name="overview_section_performance">Desempenho</string>
     <string name="overview_section_temperatures">Temperaturas</string>
     <string name="overview_section_battery">Bateria</string>
     <string name="overview_section_memory">Memória</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">Nível de API</string>
     <string name="overview_architecture">Arquitetura</string>
     <string name="overview_kernel">Kernel</string>
-    <string name="overview_cpu_governor">Governador da CPU:</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">Bateria</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -79,10 +77,10 @@
     <string name="battery_power_source_ac">Carregador AC</string>
     <string name="slider_profile">Perfis</string>
     <string name="slider_statistics">Estatísticas de CPU</string>
-    <string name="slider_test_suite_settings">Test Suite</string>
+    <string name="slider_test_suite_settings">Conjunto de testes</string>
     <string name="testsuite_linpack_test_title">Teste Linpack</string>
     <string name="testsuite_linpack_test_summary">Executa o teste do linpack.</string>
-    <string name="testsuite_linpack_running">Running Linpack</string>
+    <string name="testsuite_linpack_running">Executando Linpack</string>
     <string name="testsuite_linpack_running_summary">Queimando seus CPUs...</string>
     <string name="testsuite_use_all_cpus_title">Use todas as CPUs</string>
     <string name="testsuite_use_all_cpus_summary">Usa todas as CPUs detectadas para o benchmark em vez de deixar uma livre. Isso pode reduzir a responsividade do dispositivo.</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">Frequência da CPU:</string>
     <string name="current_governor">Governador:</string>
     <string name="current_governor_index">Governador %1$d:</string>
-    <string name="current_governor_cluster">Governador (CPU %1$s):</string>
     <string name="current_gpu_speed">Frequência da GPU:</string>
     <string name="current_io_governor">Agendador de E/S:</string>
     <string name="kernel_version">Kernel:</string>
@@ -120,10 +117,10 @@
     <!-- ========================================================= -->
     <!-- CPU & Hotplug Configuration Strings                       -->
     <!-- ========================================================= -->
-    <string name="perf_cpu_boost_control">CPU Boost</string>
+    <string name="perf_cpu_boost_control">Aumento da CPU</string>
     <string name="perf_cpu_boost_control_summary">Ajuste aqui os ajustes de boost de CPU do seu CPU</string>
     <string name="perf_cpu_hotplug">Configurações de Hotplug</string>
-    <string name="perf_cpu_hotplug_driver">Hotplug Driver</string>
+    <string name="perf_cpu_hotplug_driver">Driver Hotplug</string>
     <string name="perf_cpu_hotplug_summary">Ajuste o driver hotplug aqui</string>
     <string name="perf_live_oc_uc">Live OC/UC</string>
     <string name="perf_live_oc_uc_summary">Controle frequências e voltagem em tempo real!</string>
@@ -153,7 +150,7 @@
     <!-- ========================================================= -->
     <!-- GPU Control Strings                                       -->
     <!-- ========================================================= -->
-    <string name="perf_gpu_gov">GPU Governor</string>
+    <string name="perf_gpu_gov">Governador da GPU</string>
     <string name="perf_gpu_gov_settings">Configurações do Governador da GPU</string>
     <string name="perf_gpu_gov_settings_summary">Ajuste os parâmetros do governador da sua GPU.</string>
     <string name="pref_gpu_control_enable">Controle da GPU</string>
@@ -206,7 +203,7 @@
     <string name="pref_display_color_summary">Ajuste a cor da tela aqui.</string>
     <string name="pref_doubletaptowake">Doubletap2Wake</string>
     <string name="pref_doubletaptowake_summary">Acorde seu dispositivo com um gesto de duplo toque.</string>
-    <string name="pref_multitouch">Multitouch-Points</string>
+    <string name="pref_multitouch">Pontos multitoque</string>
     <string name="pref_multitouch_summary">Número de pontos multitoque.</string>
     <string name="pref_sweeptowake">Sweep2Wake</string>
     <string name="pref_sweeptowake_summary">Pode drenar sua bateria um pouco mais do que o normal.</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">RAM gratuita</string>
     <string name="pref_reset_stats_for_app">Você tem certeza de que quer resetar as estatísticas deste aplicativo?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Temperatura</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

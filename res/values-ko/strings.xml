@@ -14,7 +14,6 @@
     <string name="disabled">장애가 있는</string>
     <string name="dont_show_again">다시 표시하지 않음</string>
     <string name="enabled">활성화됨</string>
-    <string name="folder_empty">폴더가 비어 있습니다.</string>
     <string name="got_it">알았어요</string>
     <string name="maybe_later">어쩌면 나중에</string>
     <string name="minute">분</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">API 레벨</string>
     <string name="overview_architecture">건축학</string>
     <string name="overview_kernel">핵심</string>
-    <string name="overview_cpu_governor">CPU 거버너:</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">배터리</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">CPU 주파수:</string>
     <string name="current_governor">지사:</string>
     <string name="current_governor_index">주지사 %1$d:</string>
-    <string name="current_governor_cluster">거버너(CPU %1$s):</string>
     <string name="current_gpu_speed">GPU 주파수:</string>
     <string name="current_io_governor">I/O 스케줄러:</string>
     <string name="kernel_version">핵심:</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">여유 RAM</string>
     <string name="pref_reset_stats_for_app">이 앱의 통계를 재설정하시겠습니까?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">온도</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->
