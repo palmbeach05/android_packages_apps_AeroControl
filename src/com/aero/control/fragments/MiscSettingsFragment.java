@@ -77,11 +77,22 @@ public class MiscSettingsFragment extends PlaceHolderFragment implements FileMan
         this.mMiscSettings = this.mContext.getSharedPreferences(MISC_SETTINGS_STORAGE, 0);
         loadParalist();
         loadSettings();
-		if ("MB525".equals(Build.MODEL)
-				|| "MB526".equals(Build.MODEL)
-				|| "DROIDX".equals(Build.MODEL)) {
-	        initDefyParts();
-		}
+        // The Defy/Droid X parts only exist on the Motorola Defy (MB525/MB526)
+        // and Droid X kernels. On any other device those properties can never
+        // be read or written, so the category is not added there at all.
+        if (isDefyOrDroidX()) {
+            initDefyParts();
+        }
+    }
+
+    /**
+     * Whether this device is a Motorola Defy, Defy+ or Droid X, the only
+     * devices with the LED charging mode, multitouch and button brightness
+     * properties.
+     */
+    private static boolean isDefyOrDroidX() {
+        String model = Build.MODEL;
+        return "MB525".equals(model) || "MB526".equals(model) || "DROIDX".equals(model);
     }
 
     /**
@@ -98,7 +109,7 @@ public class MiscSettingsFragment extends PlaceHolderFragment implements FileMan
 
         this.mDefyPartsCat = new PreferenceCategory(this.mContext);
         this.mDefyPartsCat.setKey("defy_parts");
-        this.mDefyPartsCat.setTitle("Defy/Droid X Parts");
+        this.mDefyPartsCat.setTitle(R.string.slider_defy_parts);
         this.root.addPreference(this.mDefyPartsCat);
 
         this.led_charging = new CustomListPreference(this.mContext);

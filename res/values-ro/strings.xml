@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">Reglați culoarea afișajului aici.</string>
     <string name="pref_doubletaptowake">Doubletap2Wake</string>
     <string name="pref_doubletaptowake_summary">Treziți-vă dispozitivul cu un gest de atingere dublă.</string>
-    <string name="pref_general_settings_defy">Setări generale</string>
     <string name="pref_multitouch">Multitouch-Points</string>
     <string name="pref_multitouch_summary">Numărul de puncte multitouch.</string>
     <string name="pref_sweeptowake">Sweep2Wake</string>

@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">在此处调整显示颜色。</string>
     <string name="pref_doubletaptowake">双击唤醒</string>
     <string name="pref_doubletaptowake_summary">通过双击手势唤醒您的设备。</string>
-    <string name="pref_general_settings_defy">常规设置</string>
     <string name="pref_multitouch">多点触控</string>
     <string name="pref_multitouch_summary">多点触控点数。</string>
     <string name="pref_sweeptowake">扫动唤醒</string>

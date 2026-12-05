@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">Dostosuj tutaj kolor wyświetlacza.</string>
     <string name="pref_doubletaptowake">Kliknij dwukrotnie2 Obudź</string>
     <string name="pref_doubletaptowake_summary">Wybudź swoje urządzenie gestem podwójnego dotknięcia.</string>
-    <string name="pref_general_settings_defy">Ustawienia ogólne</string>
     <string name="pref_multitouch">Punkty wielodotykowe</string>
     <string name="pref_multitouch_summary">Liczba punktów wielodotykowych.</string>
     <string name="pref_sweeptowake">Zamiataj2 Obudź</string>

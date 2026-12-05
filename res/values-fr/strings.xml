@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">Réglez ici la couleur de l\'affichage.</string>
     <string name="pref_doubletaptowake">Double-tap2Wake</string>
     <string name="pref_doubletaptowake_summary">Réveillez votre appareil en appuyant deux fois.</string>
-    <string name="pref_general_settings_defy">Paramètres généraux</string>
     <string name="pref_multitouch">Points multitouch</string>
     <string name="pref_multitouch_summary">Nombre de points multitouch.</string>
     <string name="pref_sweeptowake">Balayage2Réveil</string>

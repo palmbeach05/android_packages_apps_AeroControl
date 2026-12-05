@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">여기에서 표시 색상을 조정합니다.</string>
     <string name="pref_doubletaptowake">Doubletap2Wake</string>
     <string name="pref_doubletaptowake_summary">두 번 탭하는 동작으로 기기를 깨워보세요.</string>
-    <string name="pref_general_settings_defy">일반 설정</string>
     <string name="pref_multitouch">멀티터치 포인트</string>
     <string name="pref_multitouch_summary">멀티터치 포인트 수.</string>
     <string name="pref_sweeptowake">Sweep2Wake</string>

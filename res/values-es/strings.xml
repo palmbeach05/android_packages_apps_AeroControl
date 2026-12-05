@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">Ajuste el color de la pantalla aquí.</string>
     <string name="pref_doubletaptowake">Doble toque2Wake</string>
     <string name="pref_doubletaptowake_summary">Activa tu dispositivo con un gesto de doble toque.</string>
-    <string name="pref_general_settings_defy">Configuraciones generales</string>
     <string name="pref_multitouch">Puntos multitáctiles</string>
     <string name="pref_multitouch_summary">Número de puntos multitáctiles.</string>
     <string name="pref_sweeptowake">barrido2wake</string>
