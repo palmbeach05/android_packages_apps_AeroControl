@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -53,10 +54,7 @@ public final class RootShellSession {
         if (this.mCommands == null) {
             this.mCommands = new ArrayList<>();
         }
-        if (Thread.currentThread().isInterrupted()) {
-            return;
-        }
-        if (this.mRetryAtNanos != 0L && System.nanoTime() < this.mRetryAtNanos) {
+        if (!waitForRecoveryUntil(this.mRetryAtNanos)) {
             return;
         }
         try {
@@ -110,13 +108,35 @@ public final class RootShellSession {
         }
         if (isRecoverableFailure(reason)) {
             this.mConsecutiveFailures++;
-            long multiplier = 1L << Math.min(this.mConsecutiveFailures - 1, 5);
-            long delayMs = Math.min(
-                    INITIAL_RECOVERY_DELAY_MS * multiplier, MAX_RECOVERY_DELAY_MS);
+            long delayMs = recoveryDelayMs(this.mConsecutiveFailures);
             this.mRetryAtNanos = System.nanoTime() + delayMs * 1000000L;
             Log.w(LOG_TAG, "Root shell recovery deferred for " + delayMs
                     + "ms; reason=" + reason);
         }
+    }
+
+    static long recoveryDelayMs(int consecutiveFailures) {
+        if (consecutiveFailures <= 0) {
+            throw new IllegalArgumentException("consecutiveFailures must be positive");
+        }
+        long multiplier = 1L << Math.min(consecutiveFailures - 1, 5);
+        return Math.min(INITIAL_RECOVERY_DELAY_MS * multiplier, MAX_RECOVERY_DELAY_MS);
+    }
+
+    static boolean waitForRecoveryUntil(long retryAtNanos) {
+        while (!Thread.currentThread().isInterrupted()) {
+            long remainingNanos = retryAtNanos - System.nanoTime();
+            if (retryAtNanos == 0L || remainingNanos <= 0L) {
+                return true;
+            }
+            try {
+                TimeUnit.NANOSECONDS.sleep(remainingNanos);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
+        }
+        return false;
     }
 
     synchronized boolean isLoaded() {
