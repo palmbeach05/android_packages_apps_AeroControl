@@ -3,6 +3,7 @@ package com.aero.control.helpers;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.os.Build;
@@ -106,6 +107,56 @@ public class ThemeHelper {
                 + 0.7152 * Color.green(color)
                 + 0.0722 * Color.blue(color)) / 255.0;
         return luminance > 0.5;
+    }
+
+    /**
+     * Resolves the platform theme's primary text color as a color state list that can
+     * be applied to a view. A color state list resource may only reference a theme
+     * attribute from API 23, so a selector using {@code ?android:attr/...} is drawn red
+     * on Android 5.0-6.0. Resolving the attribute here works on every supported
+     * version and still follows a ROM theme overlay.
+     *
+     * <p>Pressed, selected, and activated rows keep the white label the other app
+     * themes use, so the highlighted drawer entry stays readable on the platform list
+     * selector's highlight; every other state uses the platform text color itself.
+     *
+     * @param context the context whose applied theme should be queried
+     * @return the platform primary text color, usable as a text color on any view
+     */
+    public static ColorStateList getPlatformPrimaryTextColor(Context context) {
+        int color = resolveThemeColor(context, android.R.attr.textColorPrimary);
+        if (Color.alpha(color) == 0) {
+            // Do not draw invisible text if the platform theme does not define the
+            // attribute: keep the app readable by using the matching black or white.
+            color = isPlatformThemeDark(context) ? Color.WHITE : Color.BLACK;
+        }
+        return new ColorStateList(
+                new int[][]{
+                        new int[]{android.R.attr.state_pressed},
+                        new int[]{android.R.attr.state_selected},
+                        new int[]{android.R.attr.state_activated},
+                        new int[]{}
+                },
+                new int[]{Color.WHITE, Color.WHITE, Color.WHITE, color});
+    }
+
+    /**
+     * Resolves the platform color used for normal control outlines and dividers, for
+     * the System theme. The fixed palettes keep their own greys; this follows a themed
+     * ROM like the other platform-derived colors. The platform alpha is kept, so a
+     * translucent control color blends with the surface like the framework's own
+     * controls. Falls back to the neutral grey the fixed themes use when the platform
+     * theme does not define the attribute.
+     *
+     * @param context the context whose applied theme should be queried
+     * @return the platform control color, including its alpha
+     */
+    public static int getPlatformControlColor(Context context) {
+        int color = resolveThemeColor(context, android.R.attr.colorControlNormal);
+        if (Color.alpha(color) == 0) {
+            color = Color.parseColor("#B0B0B0");
+        }
+        return color;
     }
 
     /**

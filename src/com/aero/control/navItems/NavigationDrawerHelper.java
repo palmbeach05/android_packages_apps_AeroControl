@@ -251,15 +251,17 @@ public class NavigationDrawerHelper {
                 }
                 if (text != null) {
                     text.setText(getContext().getString(item.content));
-                    int drawerTextSelector;
                     if (ThemeHelper.THEME_SYSTEM.equals(this.currentTheme) && Build.VERSION.SDK_INT >= 21) {
-                        drawerTextSelector = R.drawable.textview_drawer_system;
+                        // Resolve the platform text color in code: a color state list
+                        // that references a theme attribute is only resolved from
+                        // API 23, and is drawn red on Android 5.0-6.0. The list
+                        // selector supplies the pressed and activated highlight.
+                        text.setTextColor(ThemeHelper.getPlatformPrimaryTextColor(getContext()));
                     } else if (ThemeHelper.isDarkThemeInUse(getContext())) {
-                        drawerTextSelector = R.drawable.textview_drawer_dark;
+                        text.setTextColor(getContext().getResources().getColorStateList(R.drawable.textview_drawer_dark));
                     } else {
-                        drawerTextSelector = R.drawable.textview_drawer;
+                        text.setTextColor(getContext().getResources().getColorStateList(R.drawable.textview_drawer));
                     }
-                    text.setTextColor(getContext().getResources().getColorStateList(drawerTextSelector));
                 }
             }
             return v;

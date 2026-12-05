@@ -29,6 +29,7 @@ public class CheckBox extends CustomView {
     private OnCheckListener onCheckListener;
     private boolean press;
     private int step;
+    private int uncheckedOverlayColor;
 
     /**
      * Listener interface for checkbox state changes.
@@ -95,7 +96,8 @@ public class CheckBox extends CustomView {
         }
         this.mPaint = new Paint();
         this.mPaint.setAntiAlias(true);
-        this.mPaint.setColor(Color.parseColor("#446D6D6D"));
+        this.uncheckedOverlayColor = resolveUncheckedOverlayColor(getContext());
+        this.mPaint.setColor(this.uncheckedOverlayColor);
         this.checkView = new Check(getContext());
         RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(dpToPx(20.0f, getResources()), dpToPx(20.0f, getResources()));
         params.addRule(13, -1);
@@ -110,7 +112,7 @@ public class CheckBox extends CustomView {
             int action = event.getAction();
             switch (action) {
                 case 0:
-                    changeBackgroundColor(this.check ? makePressColor() : Color.parseColor("#446D6D6D"));
+                    changeBackgroundColor(this.check ? makePressColor() : this.uncheckedOverlayColor);
                     break;
                 case 1:
                     changeBackgroundColor(getResources().getColor(android.R.color.transparent));
@@ -143,6 +145,22 @@ public class CheckBox extends CustomView {
         if (this.press) {
             canvas.drawCircle(getWidth() / 2, getHeight() / 2, getWidth() / 2, this.mPaint);
         }
+    }
+
+    /**
+     * Resolves the translucent grey the pressed area is drawn with. The System theme
+     * tints it with the platform control color so it follows a themed ROM; the fixed
+     * palettes keep their own grey.
+     *
+     * @param context the context whose theme should be used
+     * @return the color for the pressed area, including its alpha
+     */
+    private int resolveUncheckedOverlayColor(Context context) {
+        if (ThemeHelper.isSystemThemeInUse(context)) {
+            int color = ThemeHelper.getPlatformControlColor(context);
+            return Color.argb(0x44, Color.red(color), Color.green(color), Color.blue(color));
+        }
+        return Color.parseColor("#446D6D6D");
     }
 
     private void changeBackgroundColor(int color) {
