@@ -201,7 +201,7 @@
         <item name="aeroCardStyle">@style/AeroCardSurface.System</item>
         <item name="aeroTooltipBackground">@drawable/circle_system</item>
         <item name="aeroIconTint">?android:attr/textColorPrimary</item>
-        <item name="aeroDividerColor">@android:color/darker_gray</item>
+        <item name="aeroDividerColor">?android:attr/colorControlNormal</item>
         <item name="aeroPreferenceControlBackground">?android:attr/colorButtonNormal</item>
         <item name="aeroGraphLabelColor">?android:attr/textColorPrimary</item>
         <item name="aeroGraphLineColor">?android:attr/colorAccent</item>

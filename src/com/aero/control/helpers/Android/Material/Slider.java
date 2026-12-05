@@ -39,6 +39,7 @@ public class Slider extends CustomView {
     private boolean placedBall;
     private boolean press;
     private boolean showNumberIndicator;
+    private int trackColor;
     private int value;
 
     /**
@@ -106,6 +107,7 @@ public class Slider extends CustomView {
         if (thumbSize != null) {
             size = dipOrDpToFloat(thumbSize);
         }
+        this.trackColor = resolveTrackColor();
         this.ball = new Ball(getContext());
         setBallParams(size);
         addView(this.ball);
@@ -133,7 +135,7 @@ public class Slider extends CustomView {
             if (this.mTemp == null) {
                 this.mTemp = new Canvas(this.mBitmap);
             }
-            this.mPaint.setColor(Color.parseColor("#B0B0B0"));
+            this.mPaint.setColor(this.trackColor);
             this.mPaint.setStrokeWidth(dpToPx(2.0f, getResources()));
             this.mTemp.drawLine(getHeight() / 2, getHeight() / 2, getWidth() - (getHeight() / 2), getHeight() / 2, this.mPaint);
             this.mTransPaint.setColor(getResources().getColor(android.R.color.transparent));
@@ -141,7 +143,7 @@ public class Slider extends CustomView {
             this.mTemp.drawCircle(ViewHelper.getX(this.ball) + (this.ball.getWidth() / 2), ViewHelper.getY(this.ball) + (this.ball.getHeight() / 2), this.ball.getWidth() / 2, this.mTransPaint);
             canvas.drawBitmap(this.mBitmap, 0.0f, 0.0f, this.mEmptyPaint);
         } else {
-            this.mPaint.setColor(Color.parseColor("#B0B0B0"));
+            this.mPaint.setColor(this.trackColor);
             this.mPaint.setStrokeWidth(dpToPx(2.0f, getResources()));
             canvas.drawLine(getHeight() / 2, getHeight() / 2, getWidth() - (getHeight() / 2), getHeight() / 2, this.mPaint);
             this.mPaint.setColor(this.backgroundColor);
@@ -215,6 +217,19 @@ public class Slider extends CustomView {
             }
         }
         return true;
+    }
+
+    /**
+     * Resolves the color of the unfilled track. The System theme uses the platform
+     * control color so it follows a themed ROM; the fixed palettes keep their grey.
+     *
+     * @return the track color
+     */
+    private int resolveTrackColor() {
+        if (ThemeHelper.isSystemThemeInUse(getContext())) {
+            return ThemeHelper.getPlatformControlColor(getContext());
+        }
+        return Color.parseColor("#B0B0B0");
     }
 
     private void placeBall() {
