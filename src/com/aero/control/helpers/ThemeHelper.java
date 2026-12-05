@@ -3,13 +3,26 @@ package com.aero.control.helpers;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
+import android.graphics.Color;
 import android.os.Build;
 import android.preference.PreferenceManager;
+import android.util.TypedValue;
 import com.aero.control.R;
 
 /**
  * Handles persisting and applying the user-selected light/dark/system app theme.
  * Provides methods to retrieve the current theme preference and apply it to activities.
+ *
+ * <p>The System theme is deliberately not mapped onto one of the app's own palettes.
+ * It applies {@code AeroTheme.System} / {@code AeroSettingsTheme.System}, whose colors
+ * are all resolved from {@code ?android:attr/...} against the platform theme, so a ROM
+ * theme engine (CMTE/RRO) that recolors the framework theme is picked up as-is, whatever
+ * its colors are. On top of that, a dark platform variant lives in
+ * {@code res/values-night-v21/styles.xml}, which the platform selects when night mode is
+ * active (the system-wide dark theme on API 29+, or night mode set through
+ * {@link android.app.UiModeManager} on API 23-28). Android 5.0-7.1 therefore keeps the
+ * light System theme unless a theme or night mode actually makes the platform dark.
  */
 public class ThemeHelper {
     public static final String PREF_KEY = "app_theme";
@@ -38,24 +51,133 @@ public class ThemeHelper {
     }
 
     /**
+     * Reports whether the System theme is selected and supported on this platform.
+     * The System theme is only offered on API 21+, so callers that pick
+     * platform-derived drawables can use this to opt in.
+     *
+     * @param context the context to read the theme preference from
+     * @return true if the System theme should be used
+     */
+    public static boolean isSystemThemeInUse(Context context) {
+        return THEME_SYSTEM.equals(getTheme(context)) && Build.VERSION.SDK_INT >= 21;
+    }
+
+    /**
+     * Reports whether the theme currently applied to the given context draws light
+     * content on a dark background. An explicit dark theme always reports true; the
+     * System theme asks the platform theme itself, so a dark platform theme is detected
+     * whether it comes from the system dark theme or from a theme engine that recolored
+     * the framework resources.
+     *
+     * @param context the context whose applied theme should be inspected
+     * @return true if dark colors, drawables, and dialog themes should be used
+     */
+    public static boolean isDarkThemeInUse(Context context) {
+        String theme = getTheme(context);
+        if (THEME_DARK.equals(theme)) {
+            return true;
+        }
+        if (THEME_SYSTEM.equals(theme) && Build.VERSION.SDK_INT >= 21) {
+            return isPlatformThemeDark(context);
+        }
+        return false;
+    }
+
+    /**
+     * Determines whether the platform theme applied to the given context is a dark theme
+     * by inspecting the text color it actually resolves. Theme engines can recolor the
+     * platform theme to arbitrary palettes, and night mode is reported by the resources
+     * themselves, so the resolved color is more reliable than a light/dark flag.
+     *
+     * @param context the context whose applied theme should be inspected
+     * @return true if the applied theme uses light text on dark surfaces
+     */
+    public static boolean isPlatformThemeDark(Context context) {
+        int color;
+        try {
+            color = resolveThemeColor(context, android.R.attr.textColorPrimary);
+        } catch (Resources.NotFoundException e) {
+            return false;
+        }
+        if (Color.alpha(color) == 0) {
+            return false;
+        }
+        double luminance = (0.2126 * Color.red(color)
+                + 0.7152 * Color.green(color)
+                + 0.0722 * Color.blue(color)) / 255.0;
+        return luminance > 0.5;
+    }
+
+    /**
+     * Resolves a color attribute from the context's theme, following the reference to
+     * either a plain color or a color state list.
+     *
+     * @param context the context whose theme should be queried
+     * @param attribute the color attribute to resolve
+     * @return the resolved color, or {@link Color#TRANSPARENT} if it is not a color
+     */
+    private static int resolveThemeColor(Context context, int attribute) {
+        TypedValue value = new TypedValue();
+        if (!context.getTheme().resolveAttribute(attribute, value, true)) {
+            return Color.TRANSPARENT;
+        }
+        if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+            return value.data;
+        }
+        if (value.resourceId != 0) {
+            return context.getResources().getColorStateList(value.resourceId).getDefaultColor();
+        }
+        return Color.TRANSPARENT;
+    }
+
+    /**
+     * Resolves the activity theme resource for the current theme selection.
+     *
+     * @param context the context used to resolve the theme
+     * @return the theme resource to apply to an activity
+     */
+    public static int getThemeResource(Context context) {
+        if (THEME_DARK.equals(getTheme(context))) {
+            return R.style.AeroTheme_Dark;
+        }
+        // The System theme draws every color from the platform theme. Its dark variant
+        // is supplied by res/values-night-v21/styles.xml, so the resource system picks
+        // it whenever the platform is in night mode.
+        if (THEME_SYSTEM.equals(getTheme(context)) && Build.VERSION.SDK_INT >= 21) {
+            return R.style.AeroTheme_System;
+        }
+        return R.style.AeroTheme;
+    }
+
+    /**
+     * Resolves the settings activity theme resource for the current theme selection,
+     * using the settings-specific variants that include Material card styling on API 21+.
+     *
+     * @param context the context used to resolve the theme
+     * @return the theme resource to apply to a settings activity
+     */
+    public static int getSettingsThemeResource(Context context) {
+        if (Build.VERSION.SDK_INT < 21) {
+            return getThemeResource(context);
+        }
+        if (THEME_DARK.equals(getTheme(context))) {
+            return R.style.AeroSettingsTheme_Dark;
+        }
+        if (THEME_SYSTEM.equals(getTheme(context))) {
+            return R.style.AeroSettingsTheme_System;
+        }
+        return R.style.AeroSettingsTheme;
+    }
+
+    /**
      * Applies the user's selected theme to the specified activity. Should be
      * called before setContentView in onCreate.
      *
      * @param activity the activity to apply the theme to
      */
     public static void applyTheme(Activity activity) {
-        String theme = getTheme(activity);
-        // The System App Theme option is only exposed to users on API 21+
-        // (see res/values-v21/arrays.xml); guard here as well so a value
-        // synced from a newer device onto an older one can't try to apply a
-        // style that doesn't exist below API 21.
-        if (THEME_SYSTEM.equals(theme) && Build.VERSION.SDK_INT >= 21) {
-            activity.setTheme(R.style.AeroTheme_System);
-        } else if (THEME_DARK.equals(theme)) {
-            activity.setTheme(R.style.AeroTheme_Dark);
-        } else {
-            activity.setTheme(R.style.AeroTheme);
-        }
+        activity.setTheme(getThemeResource(activity));
     }
 
     /**
@@ -65,18 +187,6 @@ public class ThemeHelper {
      * @param activity the settings activity to apply the theme to
      */
     public static void applySettingsTheme(Activity activity) {
-        if (Build.VERSION.SDK_INT < 21) {
-            applyTheme(activity);
-            return;
-        }
-
-        String theme = getTheme(activity);
-        if (THEME_SYSTEM.equals(theme)) {
-            activity.setTheme(R.style.AeroSettingsTheme_System);
-        } else if (THEME_DARK.equals(theme)) {
-            activity.setTheme(R.style.AeroSettingsTheme_Dark);
-        } else {
-            activity.setTheme(R.style.AeroSettingsTheme);
-        }
+        activity.setTheme(getSettingsThemeResource(activity));
     }
 }

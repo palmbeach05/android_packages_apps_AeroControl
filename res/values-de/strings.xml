@@ -223,7 +223,7 @@
     <string name="aero_settings">Einstellungen</string>
     <string name="app_theme_dark">Dunkel – Dunkler Hintergrund mit schwarzer Aktionsleiste</string>
     <string name="app_theme_light">Hell – Helles Holo mit blauem Akzent</string>
-    <string name="app_theme_system">System – Verwendet das Materialdesign Ihres Geräts</string>
+    <string name="app_theme_system">System – Folgt dem Design Ihres Geräts</string>
     <string name="pref_category_application">Anwendung</string>
     <string name="pref_category_per_app_profiles">Pro-App-Profile</string>
     <string name="pref_app_theme">App-Theme</string>

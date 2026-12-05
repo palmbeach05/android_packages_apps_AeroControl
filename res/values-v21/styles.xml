@@ -33,7 +33,7 @@
         <item name="android:textColor">@color/dark_text_color</item>
     </style>
     <style name="AeroAboutButton.System" parent="@android:style/Widget.Material.Button">
-        <item name="android:colorAccent">@color/material_blue</item>
+        <item name="android:colorAccent">?android:attr/colorAccent</item>
         <item name="android:paddingStart">16dp</item>
     </style>
     <style name="AeroPreferenceCategory">
@@ -174,12 +174,16 @@
         <item name="aeroAboutBackground">@color/dark_window_background</item>
     </style>
     <!--
-        System App Theme (API 21+ only). Uses the platform Material base theme
-        so that a compatible ROM's framework-resource overlay can affect the
-        action bar, window background, and text colors, without claiming
-        support for arbitrary CyanogenMod/LineageOS theme packages. Only the
-        AeroControl attributes the app's own layouts require are defined here;
-        application-specific cards, icons, and navigation resources are kept
+        System App Theme (API 21+ only). Every color and drawable is resolved from
+        the platform theme (?android:attr/...) instead of one of the app's own
+        palettes, so a ROM theme engine (CMTE/RRO) that recolors the framework theme
+        is picked up as-is, whatever colors it uses - themes are not limited to light
+        and dark. The dark platform variant lives in res/values-night-v21/styles.xml
+        and is selected by the resource system when night mode is active (the system
+        dark theme on API 29+, UiModeManager night mode on API 23-28). Android
+        5.0-7.1 has no system dark mode, so the light variant below applies there.
+        Only the AeroControl attributes the app's own layouts require are defined
+        here; application-specific cards, icons, and navigation resources are kept
         stable by reusing the same app assets as AeroTheme.
     -->
     <style name="AeroTheme.System" parent="@android:style/Theme.Material.Light.DarkActionBar">
@@ -195,12 +199,12 @@
         <item name="aeroCardBackgroundClicked">@drawable/card_clicked_system</item>
         <item name="aeroGraphBackground">@drawable/card_rect_system</item>
         <item name="aeroCardStyle">@style/AeroCardSurface.System</item>
-        <item name="aeroTooltipBackground">@drawable/circle</item>
+        <item name="aeroTooltipBackground">@drawable/circle_system</item>
         <item name="aeroIconTint">?android:attr/textColorPrimary</item>
         <item name="aeroDividerColor">@android:color/darker_gray</item>
-        <item name="aeroPreferenceControlBackground">@color/bg_preference</item>
+        <item name="aeroPreferenceControlBackground">?android:attr/colorButtonNormal</item>
         <item name="aeroGraphLabelColor">?android:attr/textColorPrimary</item>
-        <item name="aeroGraphLineColor">@color/material_blue</item>
+        <item name="aeroGraphLineColor">?android:attr/colorAccent</item>
         <item name="aeroAboutButtonStyle">@style/AeroAboutButton.System</item>
         <item name="aeroAboutBackground">?android:attr/windowBackground</item>
     </style>
@@ -246,8 +250,12 @@
         <item name="aeroIconTint">@color/dark_text_color</item>
         <item name="aeroCardStyle">@style/AeroCardSurface.Dark</item>
     </style>
+    <!--
+        The platform dialog preference style is intentionally inherited instead of
+        forcing AeroSettingsDialogPreference here: its dialogs then follow the same
+        framework theme (colors and night mode) as the rest of the System theme.
+    -->
     <style name="AeroSettingsTheme.System" parent="@android:style/Theme.Material.Light.DarkActionBar">
-        <item name="android:dialogPreferenceStyle">@style/AeroSettingsDialogPreference</item>
         <item name="android:editTextColor">?android:attr/textColorPrimary</item>
         <item name="aeroDrawerLayoutBackground">?android:attr/windowBackground</item>
         <item name="aeroDrawerListBackground">?android:attr/windowBackground</item>

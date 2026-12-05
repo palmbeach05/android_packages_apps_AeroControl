@@ -223,7 +223,7 @@
     <string name="aero_settings">Ustawienia</string>
     <string name="app_theme_dark">Ciemny — ciemne tło z czarnym paskiem akcji</string>
     <string name="app_theme_light">Light - Light Holo z niebieskim akcentem</string>
-    <string name="app_theme_system">System — wykorzystuje motyw Material Twojego urządzenia</string>
+    <string name="app_theme_system">System — zgodny z motywem Twojego urządzenia</string>
     <string name="pref_category_application">Aplikacja</string>
     <string name="pref_category_per_app_profiles">Profile dla aplikacji</string>
     <string name="pref_app_theme">Motyw aplikacji</string>

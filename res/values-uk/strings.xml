@@ -223,7 +223,7 @@
     <string name="aero_settings">Налаштування</string>
     <string name="app_theme_dark">Темний – темний фон із чорною панеллю дій</string>
     <string name="app_theme_light">Light - світлий голографічний з синім акцентом</string>
-    <string name="app_theme_system">Система – використовує матеріальну тему вашого пристрою</string>
+    <string name="app_theme_system">Система – наслідує тему оформлення вашого пристрою</string>
     <string name="pref_category_application">застосування</string>
     <string name="pref_category_per_app_profiles">Профілі для кожної програми</string>
     <string name="pref_app_theme">Тема програми</string>

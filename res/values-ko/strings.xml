@@ -223,7 +223,7 @@
     <string name="aero_settings">설정</string>
     <string name="app_theme_dark">어두움 - 검은색 작업 표시줄이 있는 어두운 배경</string>
     <string name="app_theme_light">라이트 - 파란색 액센트가 있는 라이트 홀로</string>
-    <string name="app_theme_system">시스템 - 장치의 머티리얼 테마를 사용합니다.</string>
+    <string name="app_theme_system">시스템 - 장치 테마를 따릅니다.</string>
     <string name="pref_category_application">애플리케이션</string>
     <string name="pref_category_per_app_profiles">앱별 프로필</string>
     <string name="pref_app_theme">앱 테마</string>

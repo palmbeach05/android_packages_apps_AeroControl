@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Unchecked box for the System theme (API 21+). The stroke is the platform's
+    secondary text color, so it follows whatever palette the framework theme uses,
+    including a ROM theme overlay.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/shape_background">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="2dp"
+                android:color="?android:attr/textColorSecondary"/>
+            <solid android:color="@android:color/transparent"/>
+            <corners android:radius="2dp"/>
+        </shape>
+    </item>
+</layer-list>

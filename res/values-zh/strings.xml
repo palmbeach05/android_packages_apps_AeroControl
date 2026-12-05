@@ -223,7 +223,7 @@
     <string name="aero_settings">設定</string>
     <string name="app_theme_dark">深色 - 深色背景，搭配黑色動作列</string>
     <string name="app_theme_light">淺色 - 淺色全像圖，帶有藍色點綴</string>
-    <string name="app_theme_system">系統 - 使用您裝置的 Material 主題</string>
+    <string name="app_theme_system">系統 - 跟隨您裝置的主題</string>
     <string name="pref_category_application">申請</string>
     <string name="pref_category_per_app_profiles">每個應用程式的設定檔</string>
     <string name="pref_app_theme">應用程式主題</string>

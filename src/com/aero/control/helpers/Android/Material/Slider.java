@@ -381,7 +381,7 @@ public class Slider extends CustomView {
         public Ball(Context context) {
             super(context);
             if (!isInEditMode()) {
-                setBackgroundResource(ThemeHelper.THEME_DARK.equals(ThemeHelper.getTheme(context)) ? R.drawable.background_switch_ball_uncheck_dark : R.drawable.background_switch_ball_uncheck);
+                setBackgroundResource(getUncheckedBackground(context));
             } else {
                 setBackgroundResource(android.R.drawable.radiobutton_off_background);
             }
@@ -396,8 +396,25 @@ public class Slider extends CustomView {
                     shape.setColor(Slider.this.backgroundColor);
                     return;
                 }
-                setBackgroundResource(ThemeHelper.THEME_DARK.equals(ThemeHelper.getTheme(getContext())) ? R.drawable.background_switch_ball_uncheck_dark : R.drawable.background_switch_ball_uncheck);
+                setBackgroundResource(getUncheckedBackground(getContext()));
             }
+        }
+
+        /**
+         * Resolves the unchecked ball background. The System theme draws the outline with
+         * the platform's secondary text color so it follows a themed ROM; the fixed
+         * palettes keep their own greys.
+         *
+         * @param context the context whose theme should be used
+         * @return the drawable resource for an unchecked ball
+         */
+        private int getUncheckedBackground(Context context) {
+            if (ThemeHelper.isSystemThemeInUse(context)) {
+                return R.drawable.background_switch_ball_uncheck_system;
+            }
+            return ThemeHelper.isDarkThemeInUse(context)
+                    ? R.drawable.background_switch_ball_uncheck_dark
+                    : R.drawable.background_switch_ball_uncheck;
         }
     }
 

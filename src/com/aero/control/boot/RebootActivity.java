@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.TextView;
 import com.aero.control.R;
+import com.aero.control.helpers.ThemeHelper;
 
 /**
  * Activity that displays a dialog notifying the user about a system reboot,
@@ -27,7 +28,10 @@ public class RebootActivity extends Activity {
     @Override // android.app.Activity
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        // The activity theme (RebootDialog) only sets up the transparent window, so the
+        // dialog itself is built with the app theme: it then follows Light, Dark, and
+        // the platform-derived System theme (including its night variant).
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, ThemeHelper.getThemeResource(this));
         LayoutInflater inflater = getLayoutInflater();
         View layout = inflater.inflate(R.layout.reboot_screen, (ViewGroup) null);
         TextView aboutText = (TextView) layout.findViewById(R.id.aboutScreen);

@@ -223,7 +223,7 @@
     <string name="aero_settings">postavke</string>
     <string name="app_theme_dark">Tamno - tamna pozadina s crnom akcijskom trakom</string>
     <string name="app_theme_light">Svijetlo - svijetlo Holo s plavim naglaskom</string>
-    <string name="app_theme_system">Sustav - koristi materijalnu temu vašeg uređaja</string>
+    <string name="app_theme_system">Sustav - prati temu vašeg uređaja</string>
     <string name="pref_category_application">Primjena</string>
     <string name="pref_category_per_app_profiles">Profili po aplikaciji</string>
     <string name="pref_app_theme">Tema aplikacije</string>

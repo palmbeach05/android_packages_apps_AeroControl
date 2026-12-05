@@ -223,7 +223,7 @@
     <string name="aero_settings">Paramètres</string>
     <string name="app_theme_dark">Sombre : arrière-plan sombre avec barre d\'action noire</string>
     <string name="app_theme_light">Lumière - Holo léger avec accent bleu</string>
-    <string name="app_theme_system">Système - Utilise le thème Material de votre appareil</string>
+    <string name="app_theme_system">Système - Suit le thème de votre appareil</string>
     <string name="pref_category_application">Application</string>
     <string name="pref_category_per_app_profiles">Profils par application</string>
     <string name="pref_app_theme">Thème de l\'application</string>

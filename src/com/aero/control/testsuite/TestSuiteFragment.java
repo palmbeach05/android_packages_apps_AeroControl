@@ -83,6 +83,8 @@ public class TestSuiteFragment extends PreferenceFragment {
         if (ThemeHelper.THEME_DARK.equals(theme)) {
             return R.style.AeroDialog_Dark_Alert_Linpack;
         }
+        // The System theme inherits the platform dialog theme, which follows the
+        // platform colors (and night mode) on its own.
         return 0;
     }
 
