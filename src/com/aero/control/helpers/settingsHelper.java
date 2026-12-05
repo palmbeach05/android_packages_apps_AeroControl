@@ -676,6 +676,15 @@ public class settingsHelper {
             writeApplied = applyKernelValue("Entropy write threshold",
                     procfsAccess(writeNode), writeValue, saveRollback);
             if (!writeApplied) {
+                SysfsResult<String> writeReadback = hardware.procfs().readValue(writeNode);
+                if (writeReadback.isSuccess()
+                        && writeValue.equals(writeReadback.getValue().trim())) {
+                    Log.w("Aero", "Entropy write threshold readback confirms the requested "
+                            + "value despite a write verification error");
+                    writeApplied = true;
+                }
+            }
+            if (!writeApplied) {
                 SysfsResult<String> rollbackResult =
                         hardware.procfs().writeValue(readNode, previousReadValue.getValue());
                 logSysfsFailure("restore entropy read threshold", rollbackResult);
