@@ -14,7 +14,6 @@
     <string name="disabled">Letiltva</string>
     <string name="dont_show_again">Ne mutasd ezt újra</string>
     <string name="enabled">Engedélyezve</string>
-    <string name="folder_empty">A mappa üres</string>
     <string name="got_it">Értem</string>
     <string name="maybe_later">Talán később</string>
     <string name="minute">Perc</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">API szint</string>
     <string name="overview_architecture">Építészet</string>
     <string name="overview_kernel">Kernel</string>
-    <string name="overview_cpu_governor">CPU kormányzó:</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">Akkumulátor</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -75,11 +73,11 @@
     <string name="battery_current">Jelenlegi</string>
     <string name="battery_power_source">Áramforrás</string>
     <string name="battery_power_source_battery">Akkumulátor</string>
-    <string name="battery_power_source_usb">USB port</string>
+    <string name="battery_power_source_usb">USB-port</string>
     <string name="battery_power_source_ac">AC töltő</string>
     <string name="slider_profile">Profilok</string>
     <string name="slider_statistics">CPU statisztika</string>
-    <string name="slider_test_suite_settings">Test Suite</string>
+    <string name="slider_test_suite_settings">Tesztcsomag</string>
     <string name="testsuite_linpack_test_title">Linpack teszt</string>
     <string name="testsuite_linpack_test_summary">Futtatja a linpack tesztet.</string>
     <string name="testsuite_linpack_running">A Linpack futása</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">CPU frekvencia:</string>
     <string name="current_governor">Kormányzó:</string>
     <string name="current_governor_index">Kormányzó %1$d:</string>
-    <string name="current_governor_cluster">Kormányzó (CPU %1$s):</string>
     <string name="current_gpu_speed">GPU frekvencia:</string>
     <string name="current_io_governor">I/O-ütemező:</string>
     <string name="kernel_version">Kernel:</string>
@@ -120,7 +117,7 @@
     <!-- ========================================================= -->
     <!-- CPU & Hotplug Configuration Strings                       -->
     <!-- ========================================================= -->
-    <string name="perf_cpu_boost_control">CPU Boost</string>
+    <string name="perf_cpu_boost_control">CPU-növelés</string>
     <string name="perf_cpu_boost_control_summary">Itt állíthatja be a CPU CPU-növelő hangolásait</string>
     <string name="perf_cpu_hotplug">Hotplug beállítások</string>
     <string name="perf_cpu_hotplug_driver">Hotplug illesztőprogram</string>
@@ -135,7 +132,7 @@
     <string name="pref_cpu_governor">Kormányzó beállításai</string>
     <string name="pref_max_freq_cpu_cluster">Max. Frekvencia (CPU %1$s)</string>
     <string name="pref_min_freq_cpu_cluster">Min. Frekvencia (CPU %1$s)</string>
-    <string name="pref_cpu_governor_cluster">Governor Settings (CPU %1$s)</string>
+    <string name="pref_cpu_governor_cluster">Kormányzó beállításai (CPU %1$s)</string>
     <string name="pref_cpu_detection_loading">CPU képességek észlelése...</string>
     <string name="pref_cpu_detection_loading_summary">A rendelkezésre álló vezérlők megjelennek, amikor az észlelés befejeződött.</string>
     <string name="pref_cpu_control_loading">CPU vezérlés betöltése...</string>
@@ -193,8 +190,8 @@
     <!-- Custom Device Tweaks (Defy Parts / Screen Options)       -->
     <!-- ========================================================= -->
     <string name="defy_energy_saver">Energiatakarékos</string>
-    <string name="defy_green_colors">Defy Green Colors</string>
-    <string name="defy_red_colors">Defy Red Colors</string>
+    <string name="defy_green_colors">Defy zöld színek</string>
+    <string name="defy_red_colors">Defy piros színek</string>
     <string name="pref_button_brightness">Gomb fényereje</string>
     <string name="pref_charging_led">Töltő LED szín</string>
     <string name="pref_charging_led_summary">A LED színe töltés közben</string>
@@ -227,7 +224,7 @@
     <string name="pref_category_per_app_profiles">Alkalmazásonkénti profilok</string>
     <string name="pref_app_theme">App téma</string>
     <string name="pref_app_theme_summary">Meghatározza az alapértelmezett alkalmazástémát.</string>
-    <string name="pref_boot_delay">Boot Timer Delay</string>
+    <string name="pref_boot_delay">Indítási időzítő késleltetése</string>
     <string name="pref_boot_delay_dialog">Késés percekben</string>
     <string name="pref_finishing_settings">kész beállítások.</string>
     <string name="pref_lollipop_usage_warning">Felhívjuk figyelmét, hogy a Google megváltoztatta a Lollipop(+) jelenlegi előtérbeli alkalmazásának ellenőrzésének módját. Annak érdekében, hogy a PerApp szolgáltatás működjön az eszközön, be kell lépnie a beállításokba, és engedélyeznie kell a használati statisztikákhoz való hozzáférést az Aero Control számára. Ezt a jogot bármikor visszavonhatja. Ha készen áll, kattintson a tovább gombra.</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">Ingyenes RAM</string>
     <string name="pref_reset_stats_for_app">Biztosan visszaállítja ennek az alkalmazásnak a statisztikáit?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Hőmérséklet</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

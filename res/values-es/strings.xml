@@ -14,7 +14,6 @@
     <string name="disabled">Desactivado</string>
     <string name="dont_show_again">No mostrar esto otra vez</string>
     <string name="enabled">Activado</string>
-    <string name="folder_empty">La carpeta está vacía</string>
     <string name="got_it">Entiendo</string>
     <string name="maybe_later">tal vez más tarde</string>
     <string name="minute">Minuto</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">Nivel API</string>
     <string name="overview_architecture">Arquitectura</string>
     <string name="overview_kernel">Núcleo</string>
-    <string name="overview_cpu_governor">Gobernador de la CPU:</string>
     <string name="temperature_source_cpu">UPC</string>
     <string name="temperature_source_battery">Batería</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">Frecuencia de CPU:</string>
     <string name="current_governor">Gobernador:</string>
     <string name="current_governor_index">Gobernador %1$d:</string>
-    <string name="current_governor_cluster">Gobernador (CPU %1$s):</string>
     <string name="current_gpu_speed">Frecuencia de GPU:</string>
     <string name="current_io_governor">Programador de E/S:</string>
     <string name="kernel_version">Núcleo:</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">RAM libre</string>
     <string name="pref_reset_stats_for_app">¿Estás seguro de que deseas restablecer las estadísticas de esta aplicación?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Temperatura</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

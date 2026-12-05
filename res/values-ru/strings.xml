@@ -14,7 +14,6 @@
     <string name="disabled">Неполноценный</string>
     <string name="dont_show_again">Больше не показывать это</string>
     <string name="enabled">Включено</string>
-    <string name="folder_empty">Папка пуста</string>
     <string name="got_it">Понятно</string>
     <string name="maybe_later">Может быть, позже</string>
     <string name="minute">минута</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">Уровень API</string>
     <string name="overview_architecture">Архитектура</string>
     <string name="overview_kernel">Ядро</string>
-    <string name="overview_cpu_governor">Губернатор процессора:</string>
     <string name="temperature_source_cpu">Процессор</string>
     <string name="temperature_source_battery">Батарея</string>
     <string name="temperature_source_gpu">графический процессор</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">Частота процессора:</string>
     <string name="current_governor">Губернатор:</string>
     <string name="current_governor_index">Губернатор %1$d:</string>
-    <string name="current_governor_cluster">Губернатор (ЦП %1$s):</string>
     <string name="current_gpu_speed">Частота графического процессора:</string>
     <string name="current_io_governor">Планировщик ввода-вывода:</string>
     <string name="kernel_version">Ядро:</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">Свободная оперативная память</string>
     <string name="pref_reset_stats_for_app">Вы уверены, что хотите сбросить статистику этого приложения?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Температура</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

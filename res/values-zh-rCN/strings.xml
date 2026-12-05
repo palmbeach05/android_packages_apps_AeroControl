@@ -14,7 +14,6 @@
     <string name="disabled">已禁用</string>
     <string name="dont_show_again">不再显示</string>
     <string name="enabled">已启用</string>
-    <string name="folder_empty">文件夹为空</string>
     <string name="got_it">明白</string>
     <string name="maybe_later">以后再说</string>
     <string name="minute">分鐘</string>
@@ -53,7 +52,7 @@
     <string name="overview_section_temperatures">温度</string>
     <string name="overview_section_battery">电池</string>
     <string name="overview_section_memory">内存</string>
-    <string name="overview_section_configuration">Configuration</string>
+    <string name="overview_section_configuration">配置</string>
     <string name="overview_device">装置</string>
     <string name="overview_uptime">运行时间</string>
     <string name="overview_android_version">Android版</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">API 级别</string>
     <string name="overview_architecture">建筑</string>
     <string name="overview_kernel">核</string>
-    <string name="overview_cpu_governor">CPU调速器：</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">电池</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -79,7 +77,7 @@
     <string name="battery_power_source_ac">交流充电器</string>
     <string name="slider_profile">剖面</string>
     <string name="slider_statistics">CPU 统计信息</string>
-    <string name="slider_test_suite_settings">Test Suite</string>
+    <string name="slider_test_suite_settings">测试套件</string>
     <string name="testsuite_linpack_test_title">Linpack 测试</string>
     <string name="testsuite_linpack_test_summary">运行 Linpack 测试。</string>
     <string name="testsuite_linpack_running">正在运行 Linpack</string>
@@ -97,9 +95,8 @@
     <string name="current_cpu_speed">CPU 频率 ：</string>
     <string name="current_governor">Governor</string>
     <string name="current_governor_index">Governador %1$d:</string>
-    <string name="current_governor_cluster">Governador (CPU %1$s):</string>
     <string name="current_gpu_speed">GPU频率：</string>
-    <string name="current_io_governor">I/ O 调度器</string>
+    <string name="current_io_governor">I/O 调度器：</string>
     <string name="kernel_version">内核：		</string>
 
     <!-- ========================================================= -->
@@ -135,7 +132,7 @@
     <string name="pref_cpu_governor">调速器设置</string>
     <string name="pref_max_freq_cpu_cluster">Máx. Frequência (CPU %1$s)</string>
     <string name="pref_min_freq_cpu_cluster">Min. Frequência (CPU %1$s)</string>
-    <string name="pref_cpu_governor_cluster">Configurações do Governador (CPU %1$s)</string>
+    <string name="pref_cpu_governor_cluster">调速器设置 (CPU %1$s)</string>
     <string name="pref_cpu_detection_loading">正在检测 CPU 功能……</string>
     <string name="pref_cpu_detection_loading_summary">检测完成后，将显示可用的控件。</string>
     <string name="pref_cpu_control_loading">正在加载 CPU 控制……</string>
@@ -172,7 +169,7 @@
     <string name="pref_dynamic_fsync_summary">动态 FSync 仅在屏幕关闭时启用 fsync。</string>
     <string name="pref_dynamic_writeback">写回控制</string>
     <string name="pref_dynamic_writeback_summary">在此处启用或禁用写回控件。</string>
-    <string name="pref_entropy_settings">Entropy</string>
+    <string name="pref_entropy_settings">熵</string>
     <string name="pref_entropy_settings_summary">更改熵池的读写阈值。</string>
     <string name="pref_fsync">FSYNC</string>
     <string name="pref_fsync_summary">完全启用或禁用 FSync。</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">可用内存</string>
     <string name="pref_reset_stats_for_app">您确定要重置此应用的统计数据吗？</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">温度</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

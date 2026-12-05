@@ -14,7 +14,6 @@
     <string name="disabled">Onesposobljeno</string>
     <string name="dont_show_again">Ne prikazuj ovo više</string>
     <string name="enabled">Omogućeno</string>
-    <string name="folder_empty">Mapa je prazna</string>
     <string name="got_it">shvaćam</string>
     <string name="maybe_later">Možda kasnije</string>
     <string name="minute">Minuta</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">API razina</string>
     <string name="overview_architecture">Arhitektura</string>
     <string name="overview_kernel">Kernel</string>
-    <string name="overview_cpu_governor">CPU guverner:</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">Baterija</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">CPU frekvencija:</string>
     <string name="current_governor">Upravitelj:</string>
     <string name="current_governor_index">Guverner %1$d:</string>
-    <string name="current_governor_cluster">Guverner (CPU %1$s):</string>
     <string name="current_gpu_speed">Frekvencija GPU-a:</string>
     <string name="current_io_governor">U/I-planer:</string>
     <string name="kernel_version">Kernel:</string>
@@ -123,7 +120,7 @@
     <string name="perf_cpu_boost_control">Pojačanje CPU-a</string>
     <string name="perf_cpu_boost_control_summary">Ovdje prilagodite CPU pojačanje vašeg CPU-a</string>
     <string name="perf_cpu_hotplug">Postavke Hotpluga</string>
-    <string name="perf_cpu_hotplug_driver">Hotplug Driver</string>
+    <string name="perf_cpu_hotplug_driver">Hotplug upravljački program</string>
     <string name="perf_cpu_hotplug_summary">Ovdje podesite upravljački program za vruću utičnicu</string>
     <string name="perf_live_oc_uc">OC/UC uživo</string>
     <string name="perf_live_oc_uc_summary">Kontrolirajte frekvencije i napon u stvarnom vremenu!</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">Besplatan RAM</string>
     <string name="pref_reset_stats_for_app">Jeste li sigurni da želite poništiti statistiku za ovu aplikaciju?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">Temperatura</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

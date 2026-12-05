@@ -14,7 +14,6 @@
     <string name="disabled">נָכֶה</string>
     <string name="dont_show_again">אל תראה את זה שוב</string>
     <string name="enabled">מופעל</string>
-    <string name="folder_empty">התיקיה ריקה</string>
     <string name="got_it">הבנתי</string>
     <string name="maybe_later">אולי מאוחר יותר</string>
     <string name="minute">דַקָה</string>
@@ -61,7 +60,6 @@
     <string name="overview_api_level">רמת API</string>
     <string name="overview_architecture">אַדְרִיכָלוּת</string>
     <string name="overview_kernel">גַרעִין</string>
-    <string name="overview_cpu_governor">מושל מעבד:</string>
     <string name="temperature_source_cpu">מעבד</string>
     <string name="temperature_source_battery">סוֹלְלָה</string>
     <string name="temperature_source_gpu">GPU</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">תדר מעבד:</string>
     <string name="current_governor">מוֹשֵׁל:</string>
     <string name="current_governor_index">המושל %1$d:</string>
-    <string name="current_governor_cluster">מושל (CPU %1$s):</string>
     <string name="current_gpu_speed">תדר GPU:</string>
     <string name="current_io_governor">מתזמן I/O:</string>
     <string name="kernel_version">גַרעִין:</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">זיכרון RAM פנוי</string>
     <string name="pref_reset_stats_for_app">האם אתה בטוח שברצונך לאפס את הנתונים הסטטיסטיים של האפליקציה הזו?</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">טֶמפֶּרָטוּרָה</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->

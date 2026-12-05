@@ -14,7 +14,6 @@
     <string name="disabled">停用</string>
     <string name="dont_show_again">不要再顯示這個</string>
     <string name="enabled">啟用</string>
-    <string name="folder_empty">資料夾為空</string>
     <string name="got_it">明白了</string>
     <string name="maybe_later">稍後</string>
     <string name="minute">分</string>
@@ -61,16 +60,15 @@
     <string name="overview_api_level">API 層級</string>
     <string name="overview_architecture">系統架構</string>
     <string name="overview_kernel">內核</string>
-    <string name="overview_cpu_governor">CPU 調速器：</string>
     <string name="temperature_source_cpu">CPU</string>
     <string name="temperature_source_battery">電池</string>
     <string name="temperature_source_gpu">GPU</string>
     <string name="temperature_source_soc">SOC</string>
     <string name="temperature_source_other">%1$s</string>
     <string name="temperature_source_fallback">Sensor Térmico %1$d</string>
-    <string name="temperature_status">Status</string>
+    <string name="temperature_status">狀態</string>
     <string name="battery_level">等級</string>
-    <string name="battery_status">Status</string>
+    <string name="battery_status">狀態</string>
     <string name="battery_voltage">電壓</string>
     <string name="battery_current">未到期</string>
     <string name="battery_power_source">電源供應</string>
@@ -97,7 +95,6 @@
     <string name="current_cpu_speed">CPU 頻率：</string>
     <string name="current_governor">總督</string>
     <string name="current_governor_index">Governador %1$d:</string>
-    <string name="current_governor_cluster">Governador (CPU %1$s):</string>
     <string name="current_gpu_speed">GPU 頻率：</string>
     <string name="current_io_governor">I/O 排程器：</string>
     <string name="kernel_version">核心：</string>
@@ -135,7 +132,7 @@
     <string name="pref_cpu_governor">調節器設定</string>
     <string name="pref_max_freq_cpu_cluster">Máx. Frequência (CPU %1$s)</string>
     <string name="pref_min_freq_cpu_cluster">Min. Frequência (CPU %1$s)</string>
-    <string name="pref_cpu_governor_cluster">Configurações do Governador (CPU %1$s)</string>
+    <string name="pref_cpu_governor_cluster">調節器設定 (CPU %1$s)</string>
     <string name="pref_cpu_detection_loading">正在偵測 CPU 功能……</string>
     <string name="pref_cpu_detection_loading_summary">偵測完成後，系統會顯示可用的控制項。</string>
     <string name="pref_cpu_control_loading">正在載入 CPU 控制……</string>
@@ -281,7 +278,6 @@
     <string name="pref_ram_usage">可用記憶體</string>
     <string name="pref_reset_stats_for_app">您確定要重設此應用程式的統計資料嗎？</string>
     <string name="pref_app_monitor_average_summary">%1$s %2$s - %3$s</string>
-    <string name="pref_temp_usage">溫度</string>
 
     <!-- ========================================================= -->
     <!-- Flasher / Kernel Backup Elements                          -->
