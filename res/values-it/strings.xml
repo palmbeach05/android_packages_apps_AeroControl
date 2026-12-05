@@ -97,7 +97,6 @@
     <string name="current_governor_index">Governatore %1$d:</string>
     <string name="current_gpu_speed">Frequenza GPU:</string>
     <string name="current_io_governor">Pianificatore I/O:</string>
-    <string name="kernel_version">nocciolo:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->

@@ -97,7 +97,6 @@
     <string name="current_governor_index">주지사 %1$d:</string>
     <string name="current_gpu_speed">GPU 주파수:</string>
     <string name="current_io_governor">I/O 스케줄러:</string>
-    <string name="kernel_version">핵심:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->

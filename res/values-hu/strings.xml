@@ -97,7 +97,6 @@
     <string name="current_governor_index">Kormányzó %1$d:</string>
     <string name="current_gpu_speed">GPU frekvencia:</string>
     <string name="current_io_governor">I/O-ütemező:</string>
-    <string name="kernel_version">Kernel:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->

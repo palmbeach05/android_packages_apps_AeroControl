@@ -97,7 +97,6 @@
     <string name="current_governor_index">Губернатор %1$d:</string>
     <string name="current_gpu_speed">Частота графического процессора:</string>
     <string name="current_io_governor">Планировщик ввода-вывода:</string>
-    <string name="kernel_version">Ядро:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->
