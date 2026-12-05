@@ -97,7 +97,6 @@
     <string name="current_governor_index">המושל %1$d:</string>
     <string name="current_gpu_speed">תדר GPU:</string>
     <string name="current_io_governor">מתזמן I/O:</string>
-    <string name="kernel_version">גַרעִין:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->

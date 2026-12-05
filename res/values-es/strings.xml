@@ -97,7 +97,6 @@
     <string name="current_governor_index">Gobernador %1$d:</string>
     <string name="current_gpu_speed">Frecuencia de GPU:</string>
     <string name="current_io_governor">Programador de E/S:</string>
-    <string name="kernel_version">Núcleo:</string>
 
     <!-- ========================================================= -->
     <!-- Profile & Per-App Control                                  -->

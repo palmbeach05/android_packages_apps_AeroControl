@@ -1,24 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <array name="aero_array">
-        <item>@string/slider_overview</item>
-        <item>@string/slider_cpu_settings</item>
-        <item>@string/slider_statistics</item>
-        <item>@string/slider_gpu_settings</item>
-        <item>@string/slider_memory_settings</item>
-        <item>@string/slider_misc_settings</item>
-        <item>@string/slider_backup_restore</item>
-        <item>@string/slider_profile</item>
-        <item>@string/slider_app_monitor</item>
-        <item>@string/slider_test_suite_settings</item>
-    </array>
-    <array name="overview_array">
-        <item>@string/kernel_version</item>
-        <item>@string/current_cpu_speed</item>
-        <item>@string/current_gpu_speed</item>
-        <item>@string/current_governor</item>
-        <item>@string/available_memory</item>
-    </array>
     <array name="gpu_frequency_list">
         <item>100 MHz</item>
         <item>133 MHz</item>
