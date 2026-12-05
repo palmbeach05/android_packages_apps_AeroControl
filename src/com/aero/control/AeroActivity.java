@@ -27,7 +27,6 @@ import com.aero.control.fragments.AeroFragment;
 import com.aero.control.fragments.AppMonitorDetailFragment;
 import com.aero.control.fragments.AppMonitorFragment;
 import com.aero.control.fragments.CPUFragment;
-import com.aero.control.fragments.DefyPartsFragment;
 import com.aero.control.fragments.GPUFragment;
 import com.aero.control.fragments.MemoryFragment;
 import com.aero.control.fragments.MiscSettingsFragment;
@@ -75,7 +74,6 @@ public final class AeroActivity extends Activity {
     private AeroFragment mAeroFragment;
     private AppMonitorFragment mAppStatisticsFragment;
     private CPUFragment mCPUFragement;
-    private DefyPartsFragment mDefyPartsFragment;
     private DrawerLayout mDrawerLayout;
     private ListView mDrawerList;
     private NavigationDrawerHelper mNavigationDrawer;
@@ -428,8 +426,6 @@ public final class AeroActivity extends Activity {
             this.mMemoryFragment = (MemoryFragment) fragment;
         } else if (fragment instanceof MiscSettingsFragment) {
             this.mMiscSettingsFragment = (MiscSettingsFragment) fragment;
-        } else if (fragment instanceof DefyPartsFragment) {
-            this.mDefyPartsFragment = (DefyPartsFragment) fragment;
         } else if (fragment instanceof UpdaterFragment) {
             this.mUpdaterFragement = (UpdaterFragment) fragment;
         } else if (fragment instanceof ProfileFragment) {
@@ -504,11 +500,6 @@ public final class AeroActivity extends Activity {
                 this.mMiscSettingsFragment = new MiscSettingsFragment();
             }
             return this.mMiscSettingsFragment;
-        } else if (resourceId == R.string.slider_defy_parts) {
-            if (createIfMissing && this.mDefyPartsFragment == null) {
-                this.mDefyPartsFragment = new DefyPartsFragment();
-            }
-            return this.mDefyPartsFragment;
         } else if (resourceId == R.string.slider_backup_restore) {
             if (createIfMissing && this.mUpdaterFragement == null) {
                 this.mUpdaterFragement = new UpdaterFragment();
@@ -610,12 +601,6 @@ public final class AeroActivity extends Activity {
                 this.mMiscSettingsFragment = new MiscSettingsFragment();
             }
             fragment = this.mMiscSettingsFragment;
-        } else if (itemResourceId == R.string.slider_defy_parts) {
-            oldFragment = this.mDefyPartsFragment;
-            if (this.mDefyPartsFragment == null || !this.mDefyPartsFragment.isAdded()) {
-                this.mDefyPartsFragment = new DefyPartsFragment();
-            }
-            fragment = this.mDefyPartsFragment;
         } else if (itemResourceId == R.string.slider_backup_restore) {
             oldFragment = this.mUpdaterFragement;
             if (this.mUpdaterFragement == null || !this.mUpdaterFragement.isAdded()) {
@@ -1080,8 +1065,6 @@ public final class AeroActivity extends Activity {
             return getString(R.string.slider_memory_settings);
         } else if (fragment == this.mMiscSettingsFragment) {
             return getString(R.string.slider_misc_settings);
-        } else if (fragment == this.mDefyPartsFragment) {
-            return getString(R.string.slider_defy_parts);
         } else if (fragment == this.mUpdaterFragement) {
             return getString(R.string.slider_backup_restore);
         } else if (fragment == this.mProfileFragment) {
@@ -1114,8 +1097,6 @@ public final class AeroActivity extends Activity {
             return R.string.slider_memory_settings;
         } else if (fragment == this.mMiscSettingsFragment) {
             return R.string.slider_misc_settings;
-        } else if (fragment == this.mDefyPartsFragment) {
-            return R.string.slider_defy_parts;
         } else if (fragment == this.mUpdaterFragement) {
             return R.string.slider_backup_restore;
         } else if (fragment == this.mProfileFragment) {

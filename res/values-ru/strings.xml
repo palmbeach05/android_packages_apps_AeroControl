@@ -206,7 +206,6 @@
     <string name="pref_display_color_summary">Здесь настройте цвет дисплея.</string>
     <string name="pref_doubletaptowake">Doubletap2Wake</string>
     <string name="pref_doubletaptowake_summary">Разбудите устройство двойным касанием.</string>
-    <string name="pref_general_settings_defy">Общие настройки</string>
     <string name="pref_multitouch">Мультитач-точки</string>
     <string name="pref_multitouch_summary">Количество точек мультитач.</string>
     <string name="pref_sweeptowake">Sweep2Wake</string>
