@@ -41,6 +41,7 @@
     <string name="drawer_open">Abrir cajón de navegación</string>
     <string name="slider_app_monitor">Monitor de aplicaciones</string>
     <string name="slider_backup_restore">Copia de seguridad/Restaurar</string>
+    <string name="slider_battery_fix">Calibración de batería</string>
     <string name="slider_cpu_settings">Rendimiento de la CPU</string>
     <string name="slider_defy_parts">Piezas de Defy/Droid X</string>
     <string name="slider_gpu_settings">Control de GPU</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Estado</string>
     <string name="battery_voltage">Voltaje</string>
     <string name="battery_current">Actual</string>
+    <string name="battery_percentage_shown">Porcentaje mostrado</string>
+    <string name="battery_percentage_actual">Porcentaje real</string>
     <string name="battery_power_source">Fuente de energía</string>
     <string name="battery_power_source_battery">Batería</string>
     <string name="battery_power_source_usb">Puerto USB</string>
     <string name="battery_power_source_ac">Cargador de CA</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Calibración</string>
+    <string name="battery_fix_recalibrate">Recalibrar batería</string>
+    <string name="battery_fix_recalibrate_summary">Elimina los archivos de datos de battd (cc_data, cc_data_old y powerup) y luego reinicia para que el nivel de batería se vuelva a calcular desde cero.</string>
+    <string name="battery_fix_recalibrate_confirm">¿Eliminar los archivos de datos de battd y reiniciar ahora? El nivel de batería se volverá a calcular cuando el dispositivo arranque de nuevo.</string>
+    <string name="battery_fix_recalibrate_done">Datos eliminados; reiniciando ahora para aplicar los cambios.</string>
+    <string name="battery_fix_permissions">Reparar permisos de battd</string>
+    <string name="battery_fix_permissions_summary">Restaura el propietario y los permisos del demonio battd, su binario y sus archivos de datos.</string>
+    <string name="battery_fix_restart">Reiniciar el servicio battd</string>
+    <string name="battery_fix_restart_summary">Detiene e inicia el demonio battd sin reiniciar por completo.</string>
+    <string name="battery_fix_battstats">Eliminar batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">Elimina las estadísticas de batería de Android y luego reinicia para que el sistema las reconstruya.</string>
+    <string name="battery_fix_battstats_confirm">¿Eliminar batterystats.bin y reiniciar ahora? Android reconstruirá sus estadísticas de batería tras el arranque.</string>
+    <string name="battery_fix_unsupported">No se encontró el servicio battd de Motorola en este dispositivo.</string>
+    <string name="battery_fix_failed">La operación de batería falló.</string>
     <string name="slider_profile">Perfiles</string>
     <string name="slider_statistics">Estadísticas de CPU</string>
     <string name="slider_test_suite_settings">Conjunto de pruebas</string>

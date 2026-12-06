@@ -41,6 +41,7 @@
     <string name="drawer_open">Deschideți sertarul de navigare</string>
     <string name="slider_app_monitor">Monitorul aplicației</string>
     <string name="slider_backup_restore">Backup/Restaurare</string>
+    <string name="slider_battery_fix">Calibrare baterie</string>
     <string name="slider_cpu_settings">Performanța procesorului</string>
     <string name="slider_defy_parts">Piese Defy/Droid X</string>
     <string name="slider_gpu_settings">Control GPU</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Stare</string>
     <string name="battery_voltage">Voltaj</string>
     <string name="battery_current">Actual</string>
+    <string name="battery_percentage_shown">Procent afișat</string>
+    <string name="battery_percentage_actual">Procent real</string>
     <string name="battery_power_source">Sursa de alimentare</string>
     <string name="battery_power_source_battery">Baterie</string>
     <string name="battery_power_source_usb">Port USB</string>
     <string name="battery_power_source_ac">încărcător AC</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Calibrare</string>
+    <string name="battery_fix_recalibrate">Recalibrează bateria</string>
+    <string name="battery_fix_recalibrate_summary">Șterge fișierele de date battd (cc_data, cc_data_old și powerup), apoi repornește dispozitivul pentru ca nivelul bateriei să fie recalculat de la zero.</string>
+    <string name="battery_fix_recalibrate_confirm">Ștergi fișierele de date battd și repornești acum? Nivelul bateriei va fi recalculat după ce dispozitivul pornește din nou.</string>
+    <string name="battery_fix_recalibrate_done">Date șterse; se repornește acum pentru a aplica modificările.</string>
+    <string name="battery_fix_permissions">Repară permisiunile battd</string>
+    <string name="battery_fix_permissions_summary">Restabilește proprietarul și permisiunile daemonului battd, ale binarului și ale fișierelor sale de date.</string>
+    <string name="battery_fix_restart">Repornește serviciul battd</string>
+    <string name="battery_fix_restart_summary">Oprește și pornește daemonul battd fără o repornire completă.</string>
+    <string name="battery_fix_battstats">Șterge batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">Șterge statisticile de baterie ale Android, apoi repornește pentru ca sistemul să le reconstruiască.</string>
+    <string name="battery_fix_battstats_confirm">Ștergi batterystats.bin și repornești acum? Android va reconstrui statisticile de baterie după pornire.</string>
+    <string name="battery_fix_unsupported">Serviciul battd de la Motorola nu a fost găsit pe acest dispozitiv.</string>
+    <string name="battery_fix_failed">Operațiunea asupra bateriei a eșuat.</string>
     <string name="slider_profile">Profiluri</string>
     <string name="slider_statistics">Statistici CPU</string>
     <string name="slider_test_suite_settings">Suita de teste</string>
