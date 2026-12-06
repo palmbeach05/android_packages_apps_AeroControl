@@ -96,14 +96,6 @@ public final class BatteryFixController {
         return readBatteryValue("voltage_now");
     }
 
-    /**
-     * Reads the raw charge counter the system shows as the battery percentage,
-     * in percent, so it can be compared with the kernel's capacity.
-     */
-    public SysfsResult<String> readChargeCounter() {
-        return readBatteryValue("charge_counter");
-    }
-
     /** Deletes cached battd calibration data and reboots to apply a fresh calibration. */
     public OperationResult recalibrate() {
         String command = "( found=; for d in " + quote(BATTD_DIRECTORY) + " "
