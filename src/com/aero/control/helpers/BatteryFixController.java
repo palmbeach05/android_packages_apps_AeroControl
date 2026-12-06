@@ -98,10 +98,7 @@ public final class BatteryFixController {
         return readBatteryValue("charge_counter");
     }
 
-    /**
-     * Deletes the cached battd data files, discarding the stale battery
-     * calibration. The new calibration is picked up after a reboot.
-     */
+    /** Deletes cached battd calibration data and reboots to apply a fresh calibration. */
     public OperationResult recalibrate() {
         String command = "( found=; for d in " + quote(BATTD_DIRECTORY) + " "
                 + quote(BATTD_TMP_DIRECTORY) + "; do "
@@ -110,7 +107,8 @@ public final class BatteryFixController {
                 + "|| { echo \"Cannot delete the battery data in $d\"; exit 1; }; "
                 + "done; "
                 + "[ -n \"$found\" ] || { echo 'No battd data directory found'; exit 1; } )";
-        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
+        return session.executeOperation(
+                command + " && " + rebootCommand(), FILE_OPERATION_TIMEOUT_MS);
     }
 
     /**
@@ -200,24 +198,16 @@ public final class BatteryFixController {
         return session.executeOperation(command, SERVICE_TIMEOUT_MS);
     }
 
-    /**
-     * Deletes Android's battery statistics, forcing the framework to rebuild
-     * them from scratch on the next boot.
-     */
+    /** Deletes Android's battery statistics and reboots so the framework rebuilds them. */
     public OperationResult deleteBatteryStats() {
         return session.executeOperation(
-                "rm -f " + quote(BATTERYSTATS_FILE), FILE_OPERATION_TIMEOUT_MS);
+                "rm -f " + quote(BATTERYSTATS_FILE) + " && " + rebootCommand(),
+                FILE_OPERATION_TIMEOUT_MS);
     }
 
-    /**
-     * Reboots the device so the freshly recalibrated battery data is loaded.
-     * The reboot runs detached, so the command itself can report success
-     * before the device goes down.
-     */
-    public OperationResult reboot() {
-        String command = "test -x " + quote(REBOOT_BINARY) + " && ( "
+    private String rebootCommand() {
+        return "test -x " + quote(REBOOT_BINARY) + " && ( "
                 + quote(REBOOT_BINARY) + " >/dev/null 2>&1 & )";
-        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
     }
 
     private SysfsResult<String> readBatteryValue(String name) {

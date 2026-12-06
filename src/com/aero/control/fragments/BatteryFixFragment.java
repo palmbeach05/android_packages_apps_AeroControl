@@ -31,15 +31,14 @@ import java.util.List;
  * temperature and system uptime rows). Each fix ported from AtrixBatteryFix is a
  * tappable card: recalibrating the battery (dropping the cached battd data),
  * repairing the daemon's permissions, restarting the daemon and deleting
- * batterystats.bin, plus a reboot to apply a new calibration. Every action
- * runs off the main thread and asks for confirmation first.
+ * batterystats.bin. Deleting calibration or battery-stat data asks for
+ * confirmation and reboots automatically; all actions run off the main thread.
  */
 public class BatteryFixFragment extends Fragment {
     private static final int ACTION_RECALIBRATE = 1;
     private static final int ACTION_FIX_PERMISSIONS = 2;
     private static final int ACTION_RESTART = 3;
     private static final int ACTION_DELETE_BATTERY_STATS = 4;
-    private static final int ACTION_REBOOT = 5;
 
     private ListView mList;
     private AeroAdapter mAdapter;
@@ -113,9 +112,6 @@ public class BatteryFixFragment extends Fragment {
         this.mCards.add(AeroData.actionCard(ACTION_DELETE_BATTERY_STATS,
                 getString(R.string.battery_fix_battstats),
                 getString(R.string.battery_fix_battstats_summary)));
-        this.mCards.add(AeroData.actionCard(ACTION_REBOOT,
-                getString(R.string.battery_fix_reboot),
-                getString(R.string.battery_fix_reboot_summary)));
     }
 
     /** Asks for confirmation, then runs the requested fix. */
@@ -131,7 +127,7 @@ public class BatteryFixFragment extends Fragment {
         new AlertDialog.Builder(getActivity())
                 .setTitle(R.string.warning)
                 .setMessage(confirm)
-                .setPositiveButton(confirmButton(action),
+                .setPositiveButton(confirmButton(),
                         new DialogInterface.OnClickListener() {
                             @Override // android.content.DialogInterface.OnClickListener
                             public void onClick(DialogInterface dialog, int which) {
@@ -148,19 +144,20 @@ public class BatteryFixFragment extends Fragment {
                 return R.string.battery_fix_recalibrate_confirm;
             case ACTION_DELETE_BATTERY_STATS:
                 return R.string.battery_fix_battstats_confirm;
-            case ACTION_REBOOT:
-                return R.string.battery_fix_reboot_confirm;
             default:
                 return 0;
         }
     }
 
-    private int confirmButton(int action) {
-        return action == ACTION_REBOOT ? R.string.battery_fix_reboot : R.string.delete;
+    private int confirmButton() {
+        return R.string.delete;
     }
 
     private int doneMessage(int action) {
-        return action == ACTION_RECALIBRATE ? R.string.battery_fix_recalibrate_done : 0;
+        if (action == ACTION_RECALIBRATE || action == ACTION_DELETE_BATTERY_STATS) {
+            return R.string.battery_fix_recalibrate_done;
+        }
+        return 0;
     }
 
     /** Runs a fix on a background thread, then reports the outcome on the UI thread. */
@@ -187,7 +184,9 @@ public class BatteryFixFragment extends Fragment {
                         }
                         Toast.makeText(activity, resultMessage(result, successMessage),
                                 Toast.LENGTH_LONG).show();
-                        if (result.isSuccess()) {
+                        if (result.isSuccess()
+                                && action != ACTION_RECALIBRATE
+                                && action != ACTION_DELETE_BATTERY_STATS) {
                             refreshStatus();
                         }
                     }
@@ -206,8 +205,6 @@ public class BatteryFixFragment extends Fragment {
                 return controller.restartBattd();
             case ACTION_DELETE_BATTERY_STATS:
                 return controller.deleteBatteryStats();
-            case ACTION_REBOOT:
-                return controller.reboot();
             default:
                 return OperationResult.failed("Unknown battery action");
         }

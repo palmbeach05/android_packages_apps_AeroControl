@@ -84,19 +84,16 @@
     <!-- ========================================================= -->
     <string name="battery_fix_section_actions">Calibration</string>
     <string name="battery_fix_recalibrate">Recalibrate battery</string>
-    <string name="battery_fix_recalibrate_summary">Deletes the battd data files (cc_data, cc_data_old and powerup) so the battery level is calculated from scratch. Reboot afterwards to apply it.</string>
-    <string name="battery_fix_recalibrate_confirm">Delete the battd data files? Your battery level will be recalculated after the next reboot.</string>
-    <string name="battery_fix_recalibrate_done">Battery data cleared, reboot to apply the calibration.</string>
+    <string name="battery_fix_recalibrate_summary">Deletes the battd data files (cc_data, cc_data_old and powerup), then reboots so the battery level is recalculated from scratch.</string>
+    <string name="battery_fix_recalibrate_confirm">Delete the battd data files and reboot now? Your battery level will be recalculated after the device starts again.</string>
+    <string name="battery_fix_recalibrate_done">Data deleted; rebooting now to apply the changes.</string>
     <string name="battery_fix_permissions">Fix battd permissions</string>
     <string name="battery_fix_permissions_summary">Restores the ownership and permissions of the battd daemon, its binary and its data files.</string>
     <string name="battery_fix_restart">Restart battd service</string>
     <string name="battery_fix_restart_summary">Stops and starts the battd daemon without a full reboot.</string>
     <string name="battery_fix_battstats">Delete batterystats.bin</string>
-    <string name="battery_fix_battstats_summary">Deletes Android\'s battery statistics so the system rebuilds them from scratch.</string>
-    <string name="battery_fix_battstats_confirm">Delete batterystats.bin? Android will rebuild its battery statistics.</string>
-    <string name="battery_fix_reboot">Reboot</string>
-    <string name="battery_fix_reboot_summary">Reboots the device so the new battery calibration is loaded.</string>
-    <string name="battery_fix_reboot_confirm">Reboot now?</string>
+    <string name="battery_fix_battstats_summary">Deletes Android\'s battery statistics, then reboots so the system rebuilds them.</string>
+    <string name="battery_fix_battstats_confirm">Delete batterystats.bin and reboot now? Android will rebuild its battery statistics after startup.</string>
     <string name="battery_fix_unsupported">The Motorola battd service was not found on this device.</string>
     <string name="battery_fix_failed">The battery operation failed.</string>
     <string name="slider_profile">Profiles</string>
