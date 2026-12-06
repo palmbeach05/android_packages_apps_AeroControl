@@ -23,8 +23,9 @@ import java.io.File;
  *   flag spellings, and is restored only if it had to be remounted.
  * - The service restart falls back to the start/stop commands if setprop
  *   ctl.* is refused.
- * - The data directory is /data/battd on the Atrix family, but the 4.4.4
- *   mapphone_cdma tree keeps it in /data/tmp/battd, so both are repaired.
+ * - The data directory is /data/battd on the Atrix family; selected Motorola
+ *   layouts use /data/tmp/battd. Both paths are checked throughout the
+ *   Android 4.0-7.1.2 support range.
  * - Some trees declare battd oneshot and start it only in charge-only mode,
  *   so the repairs don't require it to be running: the mode bits are always
  *   restored, and ownership is restored whenever the daemon can be found.
@@ -40,7 +41,7 @@ import java.io.File;
  */
 public final class BatteryFixController {
     private static final String BATTD_DIRECTORY = "/data/battd";
-    /** The 4.4.4 mapphone_cdma tree keeps the battd data here instead. */
+    /** Alternate battd data path checked across Android 4.0 through 7.1.2. */
     private static final String BATTD_TMP_DIRECTORY = "/data/tmp/battd";
     private static final String BATTD_BINARY = "/system/bin/battd";
     private static final String BATTD_BINARY_WRITE_TEST = "/system/bin/.aero_battd_test";
@@ -66,6 +67,11 @@ public final class BatteryFixController {
      * exists to repair. Plain file checks, so this needs no root access.
      */
     public boolean isSupported() {
+        return isDeviceSupported();
+    }
+
+    /** Checks all supported battd locations without requiring root access. */
+    public static boolean isDeviceSupported() {
         try {
             return new File(BATTD_DIRECTORY).exists()
                     || new File(BATTD_TMP_DIRECTORY).exists()
