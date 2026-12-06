@@ -26,6 +26,7 @@ import android.widget.Toast;
 import com.aero.control.fragments.AeroFragment;
 import com.aero.control.fragments.AppMonitorDetailFragment;
 import com.aero.control.fragments.AppMonitorFragment;
+import com.aero.control.fragments.BatteryFixFragment;
 import com.aero.control.fragments.CPUFragment;
 import com.aero.control.fragments.GPUFragment;
 import com.aero.control.fragments.MemoryFragment;
@@ -73,6 +74,7 @@ public final class AeroActivity extends Activity {
     public int mActionBarTitleID;
     private AeroFragment mAeroFragment;
     private AppMonitorFragment mAppStatisticsFragment;
+    private BatteryFixFragment mBatteryFixFragment;
     private CPUFragment mCPUFragement;
     private DrawerLayout mDrawerLayout;
     private ListView mDrawerList;
@@ -434,6 +436,8 @@ public final class AeroActivity extends Activity {
             this.mAppStatisticsFragment = (AppMonitorFragment) fragment;
         } else if (fragment instanceof TestSuiteFragment) {
             this.mTestSuiteFragment = (TestSuiteFragment) fragment;
+        } else if (fragment instanceof BatteryFixFragment) {
+            this.mBatteryFixFragment = (BatteryFixFragment) fragment;
         }
 
         // Rebuild mFragmentStack from saved resource IDs, creating missing fragments
@@ -520,6 +524,11 @@ public final class AeroActivity extends Activity {
                 this.mTestSuiteFragment = new TestSuiteFragment();
             }
             return this.mTestSuiteFragment;
+        } else if (resourceId == R.string.slider_battery_fix) {
+            if (createIfMissing && this.mBatteryFixFragment == null) {
+                this.mBatteryFixFragment = new BatteryFixFragment();
+            }
+            return this.mBatteryFixFragment;
         }
         return null;
     }
@@ -625,6 +634,12 @@ public final class AeroActivity extends Activity {
                 this.mTestSuiteFragment = new TestSuiteFragment();
             }
             fragment = this.mTestSuiteFragment;
+        } else if (itemResourceId == R.string.slider_battery_fix) {
+            oldFragment = this.mBatteryFixFragment;
+            if (this.mBatteryFixFragment == null || !this.mBatteryFixFragment.isAdded()) {
+                this.mBatteryFixFragment = new BatteryFixFragment();
+            }
+            fragment = this.mBatteryFixFragment;
         }
 
         if (fragment != null) {
@@ -1073,6 +1088,8 @@ public final class AeroActivity extends Activity {
             return getString(R.string.slider_app_monitor);
         } else if (fragment == this.mTestSuiteFragment) {
             return getString(R.string.slider_test_suite_settings);
+        } else if (fragment == this.mBatteryFixFragment) {
+            return getString(R.string.slider_battery_fix);
         }
         return null;
     }
@@ -1105,6 +1122,8 @@ public final class AeroActivity extends Activity {
             return R.string.slider_app_monitor;
         } else if (fragment == this.mTestSuiteFragment) {
             return R.string.slider_test_suite_settings;
+        } else if (fragment == this.mBatteryFixFragment) {
+            return R.string.slider_battery_fix;
         }
         return -1;
     }

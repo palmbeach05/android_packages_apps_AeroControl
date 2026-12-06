@@ -2,6 +2,7 @@ package com.aero.control.navItems;
 
 import android.content.Context;
 import com.aero.control.R;
+import java.io.File;
 import java.util.ArrayList;
 
 /**
@@ -33,11 +34,31 @@ public class NavBarItems {
         addItem(new PreferenceItem(R.string.slider_gpu_settings, R.drawable.gpu));
         addItem(new PreferenceItem(R.string.slider_memory_settings, R.drawable.memory));
         addItem(new PreferenceItem(R.string.slider_misc_settings, R.drawable.mixer));
+        // Only devices with Motorola's battd daemon get the battery
+        // calibration page, everywhere else its actions are unavailable.
+        if (hasBatteryDaemon()) {
+            addItem(new PreferenceItem(R.string.slider_battery_fix, R.drawable.lightning));
+        }
         addItem(new PreferenceItem(R.string.slider_backup_restore, R.drawable.update));
         addItem(new PreferenceItem(R.string.slider_profile, R.drawable.profile));
         addItem(new PreferenceItem(R.string.slider_app_monitor, R.drawable.appmonitor));
         addItem(new PreferenceItem(R.string.slider_test_suite_settings, R.drawable.dashboard));
         addItem(new PreferenceItem(R.string.aero_settings, R.drawable.ic_action_settings));
+    }
+
+    /**
+     * Returns whether this device has Motorola's "battd" battery daemon, i.e.
+     * whether the battery calibration page can do anything useful.
+     *
+     * @return true if the daemon binary or its data directory exists
+     */
+    private boolean hasBatteryDaemon() {
+        try {
+            return new File("/system/bin/battd").exists()
+                    || new File("/data/battd").exists();
+        } catch (SecurityException e) {
+            return false;
+        }
     }
 
     /**

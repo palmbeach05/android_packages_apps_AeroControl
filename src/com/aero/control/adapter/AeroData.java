@@ -17,6 +17,7 @@ public class AeroData {
     public static final int TYPE_CONFIGURATION_CARD = 5;
     public static final int TYPE_SYSTEM_CARD = 6;
     public static final int TYPE_BATTERY_CARD = 7;
+    public static final int TYPE_ACTION_CARD = 8;
 
     public String content;
     public int file;
@@ -39,6 +40,8 @@ public class AeroData {
     public List<ConfigurationReading> configurations;
     public List<SystemReading> systemReadings;
     public BatteryReading batteryReading;
+    /** Tappable action card contents, identified by an opaque action id. */
+    public ActionReading actionReading;
 
     public static final class BatteryReading {
         public final String level;
@@ -46,14 +49,40 @@ public class AeroData {
         public final String voltage;
         public final String current;
         public final String powerSource;
+        /** The battery percentage the system reports, or null when unavailable. */
+        public final String shownPercentage;
+        /** The battery percentage battd computed from its own counter, or null. */
+        public final String actualPercentage;
 
         public BatteryReading(String level, String status, String voltage, String current,
                 String powerSource) {
+            this(level, status, voltage, current, powerSource, null, null);
+        }
+
+        public BatteryReading(String level, String status, String voltage, String current,
+                String powerSource, String shownPercentage, String actualPercentage) {
             this.level = level;
             this.status = status;
             this.voltage = voltage;
             this.current = current;
             this.powerSource = powerSource;
+            this.shownPercentage = shownPercentage;
+            this.actualPercentage = actualPercentage;
+        }
+    }
+
+    /**
+     * A tappable action shown as a card, e.g. a battery calibration fix.
+     */
+    public static final class ActionReading {
+        public final int id;
+        public final String title;
+        public final String summary;
+
+        public ActionReading(int id, String title, String summary) {
+            this.id = id;
+            this.title = title;
+            this.summary = summary;
         }
     }
 
@@ -121,6 +150,20 @@ public class AeroData {
         AeroData data = new AeroData(null, null, null);
         data.itemType = TYPE_BATTERY_CARD;
         data.batteryReading = batteryReading;
+        return data;
+    }
+
+    /**
+     * Creates a tappable action card.
+     *
+     * @param id the opaque action identifier used by the owning page
+     * @param title the action title
+     * @param summary the action description
+     */
+    public static AeroData actionCard(int id, String title, String summary) {
+        AeroData data = new AeroData(null, null, null);
+        data.itemType = TYPE_ACTION_CARD;
+        data.actionReading = new ActionReading(id, title, summary);
         return data;
     }
 

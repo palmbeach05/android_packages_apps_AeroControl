@@ -1,0 +1,235 @@
+package com.aero.control.helpers;
+
+import java.io.File;
+
+/**
+ * Root-backed maintenance operations for the Motorola battery daemon ("battd").
+ *
+ * Ported from ravilov's AtrixBatteryFix and adapted to the Android versions
+ * this app covers:
+ *
+ *   https://github.com/ravilov/AtrixBatteryFix
+ *   http://forum.xda-developers.com/showthread.php?t=1832470
+ *
+ * The fixes themselves are the same on 4.0-4.4 and 5.0-7.1.2; what changes
+ * is how battd and its files are found and repaired:
+ *
+ * - The daemon's owning uid is read from /proc instead of parsed from ps
+ *   output, whose columns and applet differ between toolbox (4.x) and toybox
+ *   (5.0+).
+ * - chown takes the numeric uid, so it doesn't depend on the daemon's user
+ *   name being resolvable by the app's shell.
+ * - /system is remounted read-write with both the toolbox and toybox mount
+ *   flag spellings, and is restored only if it had to be remounted.
+ * - The service restart falls back to the start/stop commands if setprop
+ *   ctl.* is refused.
+ * - The data directory is /data/battd on the Atrix family, but the 4.4.4
+ *   mapphone_cdma tree keeps it in /data/tmp/battd, so both are repaired.
+ * - Some trees declare battd oneshot and start it only in charge-only mode,
+ *   so the repairs don't require it to be running: the mode bits are always
+ *   restored, and ownership is restored whenever the daemon can be found.
+ * - The persistent battd tuning files in /pds/public/battd belong to init
+ *   (it chowns them to the daemon's group on every boot), so they are
+ *   deliberately left alone here.
+ * - The stale data files are removed by their cc_data/cc_data_old/powerup
+ *   prefixes, which also catches the suffixed copies some ROMs leave behind
+ *   (the wildcard deletion posted for CM10.1 in the AtrixBatteryFix thread).
+ *
+ * Every operation is fixed: no user-supplied string ever reaches the root
+ * shell, and the paths are all absolute.
+ */
+public final class BatteryFixController {
+    private static final String BATTD_DIRECTORY = "/data/battd";
+    /** The 4.4.4 mapphone_cdma tree keeps the battd data here instead. */
+    private static final String BATTD_TMP_DIRECTORY = "/data/tmp/battd";
+    private static final String BATTD_BINARY = "/system/bin/battd";
+    private static final String BATTD_BINARY_WRITE_TEST = "/system/bin/.aero_battd_test";
+    private static final String BATTERYSTATS_FILE = "/data/system/batterystats.bin";
+    private static final String POWER_SUPPLY_DIRECTORY = "/sys/class/power_supply/battery";
+    private static final String BATTD_SERVICE = "battd";
+    private static final String REBOOT_BINARY = "/system/bin/reboot";
+
+    private static final long FILE_OPERATION_TIMEOUT_MS = 5000L;
+    private static final long SERVICE_TIMEOUT_MS = 30000L;
+
+    private final RootShellSession session;
+
+    BatteryFixController(RootShellSession session) {
+        if (session == null) {
+            throw new IllegalArgumentException("Root shell session is required");
+        }
+        this.session = session;
+    }
+
+    /**
+     * Returns whether this device has the Motorola battery daemon this page
+     * exists to repair. Plain file checks, so this needs no root access.
+     */
+    public boolean isSupported() {
+        try {
+            return new File(BATTD_DIRECTORY).exists()
+                    || new File(BATTD_TMP_DIRECTORY).exists()
+                    || new File(BATTD_BINARY).exists();
+        } catch (SecurityException e) {
+            return false;
+        }
+    }
+
+    /** Reads the battery capacity as reported by the kernel, in percent. */
+    public SysfsResult<String> readCapacity() {
+        return readBatteryValue("capacity");
+    }
+
+    /** Reads the battery charging status as reported by the kernel. */
+    public SysfsResult<String> readStatus() {
+        return readBatteryValue("status");
+    }
+
+    /** Reads the battery voltage as reported by the kernel, in microvolts. */
+    public SysfsResult<String> readVoltage() {
+        return readBatteryValue("voltage_now");
+    }
+
+    /**
+     * Reads the raw charge counter the system shows as the battery percentage,
+     * in percent, so it can be compared with the kernel's capacity.
+     */
+    public SysfsResult<String> readChargeCounter() {
+        return readBatteryValue("charge_counter");
+    }
+
+    /**
+     * Deletes the cached battd data files, discarding the stale battery
+     * calibration. The new calibration is picked up after a reboot.
+     */
+    public OperationResult recalibrate() {
+        String command = "( found=; for d in " + quote(BATTD_DIRECTORY) + " "
+                + quote(BATTD_TMP_DIRECTORY) + "; do "
+                + "test -d \"$d\" || continue; found=yes; "
+                + "rm -f \"$d/cc_data\"* \"$d/powerup\"* "
+                + "|| { echo \"Cannot delete the battery data in $d\"; exit 1; }; "
+                + "done; "
+                + "[ -n \"$found\" ] || { echo 'No battd data directory found'; exit 1; } )";
+        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
+    }
+
+    /**
+     * Restores ownership and permissions of the battd daemon, its binary and
+     * its data files, using the uid and gid of the running daemon.
+     *
+     * The mode bits are always restored. Ownership is only restored when the
+     * daemon is running, because otherwise there is no uid to take it from.
+     */
+    public OperationResult fixPermissions() {
+        String command = "( u=; g=; for d in /proc/[0-9]*; do "
+                + "read n < \"$d/comm\" 2>/dev/null || continue; "
+                + "case \"$n\" in *battd*) ;; *) continue;; esac; "
+                + "while read k v; do "
+                + "case \"$k\" in "
+                + "Uid:) set -- $v; u=$1;; "
+                + "Gid:) set -- $v; g=$1;; "
+                + "esac; "
+                + "if [ -n \"$u\" ] && [ -n \"$g\" ]; then break; fi; "
+                + "done < \"$d/status\"; break; done; "
+                + "fixed=; "
+                + "for d in " + quote(BATTD_DIRECTORY) + " "
+                + quote(BATTD_TMP_DIRECTORY) + "; do "
+                + "if [ -d \"$d\" ]; then "
+                + "if [ -n \"$u\" ]; then "
+                + "chown -R \"$u:$g\" \"$d\" "
+                + "|| { echo \"Cannot change the owner of $d\"; exit 1; }; fi; "
+                + "chmod 02770 \"$d\" "
+                + "|| { echo \"Cannot change the mode of $d\"; exit 1; }; "
+                + "fixed=yes; fi; done; "
+                + "if [ -e " + quote(BATTD_BINARY) + " ]; then "
+                + "if (: > " + quote(BATTD_BINARY_WRITE_TEST) + ") 2>/dev/null; then "
+                + "rm -f " + quote(BATTD_BINARY_WRITE_TEST) + "; "
+                + "else mount -o remount,rw /system >/dev/null 2>&1 "
+                + "|| mount -o rw,remount /system "
+                + "|| { echo 'Cannot remount /system read-write'; exit 1; }; mounted=1; fi; "
+                + "if [ -n \"$u\" ]; then "
+                + "chown \"$u:$g\" " + quote(BATTD_BINARY) + " "
+                + "|| { echo 'Cannot change the owner of the battd binary'; exit 1; }; fi; "
+                + "chmod 0755 " + quote(BATTD_BINARY) + " "
+                + "|| { echo 'Cannot change the mode of the battd binary'; exit 1; }; "
+                + "if [ -n \"$mounted\" ]; then "
+                + "mount -o remount,ro /system >/dev/null 2>&1 || :; fi; "
+                + "fixed=yes; fi; "
+                + "[ -n \"$fixed\" ] || { echo 'No battd binary or data found'; exit 1; } )";
+        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
+    }
+
+    /**
+     * Restarts the battd init service without rebooting the device, so it
+     * re-reads its data files from scratch.
+     *
+     * The service is declared oneshot on the Motorola trees, so a daemon that
+     * forked away from init keeps running after the service is stopped. Any
+     * surviving daemon is terminated before the service is started again, and
+     * the restart counts as successful once either init reports the service
+     * running or the new daemon process exists. A service that init has not
+     * started yet (some trees only start it in charge-only mode) is started
+     * here instead of being reported as missing.
+     */
+    public OperationResult restartBattd() {
+        String service = BATTD_SERVICE;
+        String command = "( alive() { for d in /proc/[0-9]*; do "
+                + "read x < \"$d/comm\" 2>/dev/null || continue; "
+                + "if [ \"$x\" = " + service + " ]; then return 0; fi; "
+                + "done; return 1; }; "
+                + "killd() { for d in /proc/[0-9]*; do "
+                + "read x < \"$d/comm\" 2>/dev/null || continue; "
+                + "if [ \"$x\" = " + service + " ]; then "
+                + "kill \"${d#/proc/}\" 2>/dev/null || :; fi; done; }; "
+                + "if [ \"$(getprop init.svc." + service + ")\" = running ]; then "
+                + "setprop ctl.stop " + service + " >/dev/null 2>&1 "
+                + "|| stop " + service + "; "
+                + "i=10; while [ \"$i\" -gt 0 ] "
+                + "&& [ \"$(getprop init.svc." + service + ")\" = running ]; "
+                + "do sleep 1; i=$((i-1)); done; fi; "
+                + "i=10; while [ \"$i\" -gt 0 ] && alive; do killd; "
+                + "sleep 1; i=$((i-1)); done; "
+                + "alive && { echo 'battd is still running after being stopped'; exit 1; }; "
+                + "setprop ctl.start " + service + " >/dev/null 2>&1 "
+                + "|| start " + service + "; "
+                + "i=10; while [ \"$i\" -gt 0 ]; do "
+                + "if [ \"$(getprop init.svc." + service + ")\" = running ] || alive; "
+                + "then exit 0; fi; "
+                + "sleep 1; i=$((i-1)); done; "
+                + "echo 'battd did not start'; exit 1 )";
+        return session.executeOperation(command, SERVICE_TIMEOUT_MS);
+    }
+
+    /**
+     * Deletes Android's battery statistics, forcing the framework to rebuild
+     * them from scratch on the next boot.
+     */
+    public OperationResult deleteBatteryStats() {
+        return session.executeOperation(
+                "rm -f " + quote(BATTERYSTATS_FILE), FILE_OPERATION_TIMEOUT_MS);
+    }
+
+    /**
+     * Reboots the device so the freshly recalibrated battery data is loaded.
+     * The reboot runs detached, so the command itself can report success
+     * before the device goes down.
+     */
+    public OperationResult reboot() {
+        String command = "test -x " + quote(REBOOT_BINARY) + " && ( "
+                + quote(REBOOT_BINARY) + " >/dev/null 2>&1 & )";
+        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
+    }
+
+    private SysfsResult<String> readBatteryValue(String name) {
+        String path = POWER_SUPPLY_DIRECTORY + "/" + name;
+        String output = session.execute("cat " + quote(path));
+        if (output == null || output.trim().length() == 0) {
+            return SysfsResult.failure("Unable to read " + path);
+        }
+        return SysfsResult.success(output.trim());
+    }
+
+    private static String quote(String value) {
+        return RootShellSession.escapeShellArg(value);
+    }
+}
