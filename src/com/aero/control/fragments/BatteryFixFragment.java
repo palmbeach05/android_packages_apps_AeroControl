@@ -48,7 +48,7 @@ public class BatteryFixFragment extends Fragment {
     private AeroData mStatusCard;
     private final List<AeroData> mCards = new ArrayList<>();
     private boolean mRunning;
-    private int mViewGeneration;
+    private volatile int mViewGeneration;
 
     @Override // android.app.Fragment
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -248,9 +248,11 @@ public class BatteryFixFragment extends Fragment {
         new Thread(new Runnable() {
             @Override // java.lang.Runnable
             public void run() {
-                final SysfsResult<String> capacity = controller.readCapacity();
-                final SysfsResult<String> status = controller.readStatus();
-                final SysfsResult<String> voltage = controller.readVoltage();
+                if (generation != BatteryFixFragment.this.mViewGeneration) {
+                    return;
+                }
+                final BatteryFixController.BatteryReadings readings =
+                        controller.readBatteryReadings();
                 activity.runOnUiThread(new Runnable() {
                     @Override // java.lang.Runnable
                     public void run() {
@@ -261,12 +263,12 @@ public class BatteryFixFragment extends Fragment {
                         BatteryFixFragment.this.mStatusCard.batteryReading =
                                 new AeroData.BatteryReading(
                                         null,
-                                        valueOrUnavailable(status),
-                                        formatElectrical(voltage, 1000L, " mV"),
+                                        valueOrUnavailable(readings.status),
+                                        formatElectrical(readings.voltage, 1000L, " mV"),
                                         null,
                                         null,
                                         shownPercentage,
-                                        formatPercentage(capacity));
+                                        formatPercentage(readings.capacity));
                         if (BatteryFixFragment.this.mAdapter != null) {
                             BatteryFixFragment.this.mAdapter.notifyDataSetChanged();
                         }

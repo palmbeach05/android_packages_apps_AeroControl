@@ -49,9 +49,12 @@ public final class BatteryFixController {
     private static final String POWER_SUPPLY_DIRECTORY = "/sys/class/power_supply/battery";
     private static final String BATTD_SERVICE = "battd";
     private static final String REBOOT_BINARY = "/system/bin/reboot";
+    private static final String BATTERY_READ_FAILURE_MARKER =
+            "__AERO_BATTERY_READ_FAILED__";
 
     private static final long FILE_OPERATION_TIMEOUT_MS = 5000L;
-    private static final long SERVICE_TIMEOUT_MS = 30000L;
+    // The restart script can wait 10 seconds in each of three phases.
+    private static final long SERVICE_TIMEOUT_MS = 35000L;
 
     private final RootShellSession session;
 
@@ -94,6 +97,73 @@ public final class BatteryFixController {
     /** Reads the battery voltage as reported by the kernel, in microvolts. */
     public SysfsResult<String> readVoltage() {
         return readBatteryValue("voltage_now");
+    }
+
+    /** Reads the battery status fields in one root-shell request. */
+    public BatteryReadings readBatteryReadings() {
+        String command = "( read_value() { value=$(cat \"$1\" 2>/dev/null) "
+                + "|| { printf '%s\\n' " + quote(BATTERY_READ_FAILURE_MARKER)
+                + "; return; }; printf 'OK\\n%s\\n' \"$value\"; }; "
+                + "read_value " + quote(POWER_SUPPLY_DIRECTORY + "/capacity") + "; "
+                + "read_value " + quote(POWER_SUPPLY_DIRECTORY + "/status") + "; "
+                + "read_value " + quote(POWER_SUPPLY_DIRECTORY + "/voltage_now") + " )";
+        return parseBatteryReadingsOutput(session.execute(command));
+    }
+
+    static BatteryReadings parseBatteryReadingsOutput(String output) {
+        if (output == null || output.trim().length() == 0) {
+            return failedBatteryReadings();
+        }
+        String[] lines = output.trim().split("\\r?\\n");
+        int[] line = {0};
+        return new BatteryReadings(
+                parseBatteryValue(lines, line, "capacity"),
+                parseBatteryValue(lines, line, "status"),
+                parseBatteryValue(lines, line, "voltage_now"));
+    }
+
+    private static SysfsResult<String> parseBatteryValue(
+            String[] lines, int[] line, String name) {
+        if (line[0] >= lines.length) {
+            return batteryReadFailure(name);
+        }
+        String marker = lines[line[0]++];
+        if (BATTERY_READ_FAILURE_MARKER.equals(marker)) {
+            return batteryReadFailure(name);
+        }
+        if (!"OK".equals(marker) || line[0] >= lines.length) {
+            return batteryReadFailure(name);
+        }
+        String value = lines[line[0]++].trim();
+        if (value.length() == 0) {
+            return batteryReadFailure(name);
+        }
+        return SysfsResult.success(value);
+    }
+
+    private static BatteryReadings failedBatteryReadings() {
+        return new BatteryReadings(
+                batteryReadFailure("capacity"),
+                batteryReadFailure("status"),
+                batteryReadFailure("voltage_now"));
+    }
+
+    private static SysfsResult<String> batteryReadFailure(String name) {
+        return SysfsResult.failure(
+                "Unable to read " + POWER_SUPPLY_DIRECTORY + "/" + name);
+    }
+
+    public static final class BatteryReadings {
+        public final SysfsResult<String> capacity;
+        public final SysfsResult<String> status;
+        public final SysfsResult<String> voltage;
+
+        private BatteryReadings(SysfsResult<String> capacity,
+                SysfsResult<String> status, SysfsResult<String> voltage) {
+            this.capacity = capacity;
+            this.status = status;
+            this.voltage = voltage;
+        }
     }
 
     /** Deletes cached battd calibration data and reboots to apply a fresh calibration. */
