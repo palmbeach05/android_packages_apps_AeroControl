@@ -41,6 +41,7 @@
     <string name="drawer_open">打开导航栏</string>
     <string name="slider_app_monitor">应用程序监视器</string>
     <string name="slider_backup_restore">备份/恢复</string>
+    <string name="slider_battery_fix">电池校准</string>
     <string name="slider_cpu_settings">CPU 性能</string>
     <string name="slider_defy_parts">Defy/Droid X部件</string>
     <string name="slider_gpu_settings">GPU 控制</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">状态</string>
     <string name="battery_voltage">电压</string>
     <string name="battery_current">当前</string>
+    <string name="battery_percentage_shown">显示的百分比</string>
+    <string name="battery_percentage_actual">实际百分比</string>
     <string name="battery_power_source">电源</string>
     <string name="battery_power_source_battery">电池</string>
     <string name="battery_power_source_usb">USB 端口</string>
     <string name="battery_power_source_ac">交流充电器</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">校准</string>
+    <string name="battery_fix_recalibrate">重新校准电池</string>
+    <string name="battery_fix_recalibrate_summary">删除 battd 数据文件（cc_data、cc_data_old 和 powerup），然后重启设备，以便从头重新计算电池电量。</string>
+    <string name="battery_fix_recalibrate_confirm">要删除 battd 数据文件并立即重启吗？设备再次启动后将重新计算电池电量。</string>
+    <string name="battery_fix_recalibrate_done">数据已删除；正在重启以应用更改。</string>
+    <string name="battery_fix_permissions">修复 battd 权限</string>
+    <string name="battery_fix_permissions_summary">恢复 battd 守护进程及其二进制文件和数据文件的所有者和权限。</string>
+    <string name="battery_fix_restart">重启 battd 服务</string>
+    <string name="battery_fix_restart_summary">停止并启动 battd 守护进程，无需完全重启设备。</string>
+    <string name="battery_fix_battstats">删除 batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">删除 Android 的电池统计数据，然后重启设备以便系统重新生成这些数据。</string>
+    <string name="battery_fix_battstats_confirm">要删除 batterystats.bin 并立即重启吗？Android 将在启动后重新生成电池统计数据。</string>
+    <string name="battery_fix_unsupported">未在此设备上找到 Motorola battd 服务。</string>
+    <string name="battery_fix_failed">电池操作失败。</string>
     <string name="slider_profile">剖面</string>
     <string name="slider_statistics">CPU 统计信息</string>
     <string name="slider_test_suite_settings">测试套件</string>

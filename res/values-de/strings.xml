@@ -41,6 +41,7 @@
     <string name="drawer_open">Öffnen Sie die Navigationsleiste</string>
     <string name="slider_app_monitor">App-Monitor</string>
     <string name="slider_backup_restore">Sichern/Wiederherstellen</string>
+    <string name="slider_battery_fix">Akkukalibrierung</string>
     <string name="slider_cpu_settings">CPU-Leistung</string>
     <string name="slider_defy_parts">Defy/Droid X-Teile</string>
     <string name="slider_gpu_settings">GPU-Steuerung</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Status</string>
     <string name="battery_voltage">Stromspannung</string>
     <string name="battery_current">Aktuell</string>
+    <string name="battery_percentage_shown">Angezeigter Prozentsatz</string>
+    <string name="battery_percentage_actual">Tatsächlicher Prozentsatz</string>
     <string name="battery_power_source">Stromquelle</string>
     <string name="battery_power_source_battery">Batterie</string>
     <string name="battery_power_source_usb">USB-Anschluss</string>
     <string name="battery_power_source_ac">AC-Ladegerät</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Kalibrierung</string>
+    <string name="battery_fix_recalibrate">Akku neu kalibrieren</string>
+    <string name="battery_fix_recalibrate_summary">Löscht die battd-Datendateien (cc_data, cc_data_old und powerup) und startet anschließend neu, damit der Akkustand von Grund auf neu berechnet wird.</string>
+    <string name="battery_fix_recalibrate_confirm">Die battd-Datendateien löschen und jetzt neu starten? Der Akkustand wird nach dem Neustart des Geräts neu berechnet.</string>
+    <string name="battery_fix_recalibrate_done">Daten gelöscht; Neustart wird jetzt ausgeführt, um die Änderungen zu übernehmen.</string>
+    <string name="battery_fix_permissions">battd-Berechtigungen reparieren</string>
+    <string name="battery_fix_permissions_summary">Stellt Besitzer und Berechtigungen des battd-Dienstes, seiner Binärdatei und seiner Datendateien wieder her.</string>
+    <string name="battery_fix_restart">battd-Dienst neu starten</string>
+    <string name="battery_fix_restart_summary">Stoppt und startet den battd-Dienst, ohne das Gerät vollständig neu zu starten.</string>
+    <string name="battery_fix_battstats">batterystats.bin löschen</string>
+    <string name="battery_fix_battstats_summary">Löscht Androids Akkustatistik und startet anschließend neu, damit das System sie neu aufbaut.</string>
+    <string name="battery_fix_battstats_confirm">batterystats.bin löschen und jetzt neu starten? Android baut die Akkustatistik nach dem Start neu auf.</string>
+    <string name="battery_fix_unsupported">Der Motorola-Dienst battd wurde auf diesem Gerät nicht gefunden.</string>
+    <string name="battery_fix_failed">Der Akku-Vorgang ist fehlgeschlagen.</string>
     <string name="slider_profile">Profile</string>
     <string name="slider_statistics">CPU-Statistiken</string>
     <string name="slider_test_suite_settings">Testsuite</string>

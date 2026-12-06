@@ -41,6 +41,7 @@
     <string name="drawer_open">Відкрити панель навігації</string>
     <string name="slider_app_monitor">Монітор додатків</string>
     <string name="slider_backup_restore">Резервне копіювання/відновлення</string>
+    <string name="slider_battery_fix">Калібрування батареї</string>
     <string name="slider_cpu_settings">Продуктивність ЦП</string>
     <string name="slider_defy_parts">Частини Defy/Droid X</string>
     <string name="slider_gpu_settings">Керування GPU</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Статус</string>
     <string name="battery_voltage">Напруга</string>
     <string name="battery_current">поточний</string>
+    <string name="battery_percentage_shown">Показаний відсоток</string>
+    <string name="battery_percentage_actual">Фактичний відсоток</string>
     <string name="battery_power_source">Джерело живлення</string>
     <string name="battery_power_source_battery">Акумулятор</string>
     <string name="battery_power_source_usb">порт USB</string>
     <string name="battery_power_source_ac">Зарядний пристрій змінного струму</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Калібрування</string>
+    <string name="battery_fix_recalibrate">Перекалібрувати батарею</string>
+    <string name="battery_fix_recalibrate_summary">Видаляє файли даних battd (cc_data, cc_data_old і powerup), а потім перезавантажує пристрій, щоб рівень заряду було перераховано з нуля.</string>
+    <string name="battery_fix_recalibrate_confirm">Видалити файли даних battd і перезавантажити зараз? Рівень заряду буде перераховано після повторного запуску пристрою.</string>
+    <string name="battery_fix_recalibrate_done">Дані видалено; виконується перезавантаження для застосування змін.</string>
+    <string name="battery_fix_permissions">Виправити дозволи battd</string>
+    <string name="battery_fix_permissions_summary">Відновлює власника та дозволи демона battd, його виконуваного файлу та файлів даних.</string>
+    <string name="battery_fix_restart">Перезапустити службу battd</string>
+    <string name="battery_fix_restart_summary">Зупиняє та запускає демон battd без повного перезавантаження.</string>
+    <string name="battery_fix_battstats">Видалити batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">Видаляє статистику батареї Android, а потім перезавантажує пристрій, щоб система зібрала її заново.</string>
+    <string name="battery_fix_battstats_confirm">Видалити batterystats.bin і перезавантажити зараз? Android заново збере статистику батареї після запуску.</string>
+    <string name="battery_fix_unsupported">Службу battd від Motorola не знайдено на цьому пристрої.</string>
+    <string name="battery_fix_failed">Операція з батареєю не вдалася.</string>
     <string name="slider_profile">Профілі</string>
     <string name="slider_statistics">Статистика ЦП</string>
     <string name="slider_test_suite_settings">Набір тестів</string>

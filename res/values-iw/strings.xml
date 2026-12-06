@@ -41,6 +41,7 @@
     <string name="drawer_open">פתח את מגירת הניווט</string>
     <string name="slider_app_monitor">צג אפליקציות</string>
     <string name="slider_backup_restore">גיבוי/שחזור</string>
+    <string name="slider_battery_fix">כיול סוללה</string>
     <string name="slider_cpu_settings">ביצועי מעבד</string>
     <string name="slider_defy_parts">Defy/Droid X Parts</string>
     <string name="slider_gpu_settings">בקרת GPU</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">סטָטוּס</string>
     <string name="battery_voltage">מֶתַח</string>
     <string name="battery_current">נוֹכְחִי</string>
+    <string name="battery_percentage_shown">אחוז מוצג</string>
+    <string name="battery_percentage_actual">אחוז בפועל</string>
     <string name="battery_power_source">מקור כוח</string>
     <string name="battery_power_source_battery">סוֹלְלָה</string>
     <string name="battery_power_source_usb">יציאת USB</string>
     <string name="battery_power_source_ac">מטען AC</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">כיול</string>
+    <string name="battery_fix_recalibrate">כיול מחדש של הסוללה</string>
+    <string name="battery_fix_recalibrate_summary">מוחק את קובצי הנתונים של battd (cc_data, cc_data_old ו-powerup), ואז מאתחל את המכשיר כדי שרמת הסוללה תחושב מחדש מאפס.</string>
+    <string name="battery_fix_recalibrate_confirm">למחוק את קובצי הנתונים של battd ולאתחל עכשיו? רמת הסוללה תחושב מחדש לאחר שהמכשיר יעלה שוב.</string>
+    <string name="battery_fix_recalibrate_done">הנתונים נמחקו; המכשיר מאתחל כעת כדי להחיל את השינויים.</string>
+    <string name="battery_fix_permissions">תיקון הרשאות battd</string>
+    <string name="battery_fix_permissions_summary">משחזר את הבעלות וההרשאות של שירות battd, קובץ ההפעלה שלו וקובצי הנתונים שלו.</string>
+    <string name="battery_fix_restart">הפעלה מחדש של שירות battd</string>
+    <string name="battery_fix_restart_summary">עוצר ומפעיל מחדש את שירות battd ללא אתחול מלא של המכשיר.</string>
+    <string name="battery_fix_battstats">מחיקת batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">מוחק את סטטיסטיקות הסוללה של אנדרואיד, ואז מאתחל כדי שהמערכת תבנה אותן מחדש.</string>
+    <string name="battery_fix_battstats_confirm">למחוק את batterystats.bin ולאתחל עכשיו? אנדרואיד יבנה מחדש את סטטיסטיקות הסוללה לאחר האתחול.</string>
+    <string name="battery_fix_unsupported">שירות battd של מוטורולה לא נמצא במכשיר זה.</string>
+    <string name="battery_fix_failed">פעולת הסוללה נכשלה.</string>
     <string name="slider_profile">פרופילים</string>
     <string name="slider_statistics">סטטיסטיקת מעבד</string>
     <string name="slider_test_suite_settings">חבילת מבחן</string>

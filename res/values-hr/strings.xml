@@ -41,6 +41,7 @@
     <string name="drawer_open">Otvori ladicu za navigaciju</string>
     <string name="slider_app_monitor">Monitor aplikacija</string>
     <string name="slider_backup_restore">Sigurnosno kopiranje/vraćanje</string>
+    <string name="slider_battery_fix">Kalibracija baterije</string>
     <string name="slider_cpu_settings">CPU performanse</string>
     <string name="slider_defy_parts">Dijelovi Defy/Droid X</string>
     <string name="slider_gpu_settings">GPU kontrola</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Status</string>
     <string name="battery_voltage">Napon</string>
     <string name="battery_current">Trenutni</string>
+    <string name="battery_percentage_shown">Prikazani postotak</string>
+    <string name="battery_percentage_actual">Stvarni postotak</string>
     <string name="battery_power_source">Izvor energije</string>
     <string name="battery_power_source_battery">Baterija</string>
     <string name="battery_power_source_usb">USB priključak</string>
     <string name="battery_power_source_ac">AC punjač</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Kalibracija</string>
+    <string name="battery_fix_recalibrate">Ponovno kalibriraj bateriju</string>
+    <string name="battery_fix_recalibrate_summary">Briše datoteke podataka battd usluge (cc_data, cc_data_old i powerup), a zatim ponovno pokreće uređaj kako bi se razina baterije izračunala ispočetka.</string>
+    <string name="battery_fix_recalibrate_confirm">Izbrisati datoteke podataka battd usluge i odmah ponovno pokrenuti uređaj? Razina baterije izračunat će se ispočetka nakon podizanja uređaja.</string>
+    <string name="battery_fix_recalibrate_done">Podaci su izbrisani; uređaj se sada ponovno pokreće kako bi se promjene primijenile.</string>
+    <string name="battery_fix_permissions">Popravi dozvole za battd</string>
+    <string name="battery_fix_permissions_summary">Vraća vlasništvo i dozvole battd usluge, njezine izvršne datoteke i datoteka podataka.</string>
+    <string name="battery_fix_restart">Ponovno pokreni battd uslugu</string>
+    <string name="battery_fix_restart_summary">Zaustavlja i ponovno pokreće battd uslugu bez potpunog ponovnog pokretanja uređaja.</string>
+    <string name="battery_fix_battstats">Izbriši batterystats.bin</string>
+    <string name="battery_fix_battstats_summary">Briše Androidovu statistiku baterije, a zatim ponovno pokreće uređaj kako bi je sustav ponovno izgradio.</string>
+    <string name="battery_fix_battstats_confirm">Izbrisati batterystats.bin i odmah ponovno pokrenuti uređaj? Android će ponovno izgraditi statistiku baterije nakon podizanja.</string>
+    <string name="battery_fix_unsupported">Motorola battd usluga nije pronađena na ovom uređaju.</string>
+    <string name="battery_fix_failed">Radnja s baterijom nije uspjela.</string>
     <string name="slider_profile">Profili</string>
     <string name="slider_statistics">CPU statistika</string>
     <string name="slider_test_suite_settings">Komplet za testiranje</string>

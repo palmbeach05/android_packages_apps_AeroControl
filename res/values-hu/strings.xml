@@ -41,6 +41,7 @@
     <string name="drawer_open">Nyissa meg a navigációs fiókot</string>
     <string name="slider_app_monitor">Alkalmazásfigyelő</string>
     <string name="slider_backup_restore">Biztonsági mentés/visszaállítás</string>
+    <string name="slider_battery_fix">Akkumulátor-kalibráció</string>
     <string name="slider_cpu_settings">CPU teljesítmény</string>
     <string name="slider_defy_parts">Defy/Droid X Parts</string>
     <string name="slider_gpu_settings">GPU vezérlés</string>
@@ -71,10 +72,30 @@
     <string name="battery_status">Állapot</string>
     <string name="battery_voltage">Feszültség</string>
     <string name="battery_current">Jelenlegi</string>
+    <string name="battery_percentage_shown">Megjelenített százalék</string>
+    <string name="battery_percentage_actual">Tényleges százalék</string>
     <string name="battery_power_source">Áramforrás</string>
     <string name="battery_power_source_battery">Akkumulátor</string>
     <string name="battery_power_source_usb">USB-port</string>
     <string name="battery_power_source_ac">AC töltő</string>
+
+    <!-- ========================================================= -->
+    <!-- Battery Calibration (Motorola battd battery bug)          -->
+    <!-- ========================================================= -->
+    <string name="battery_fix_section_actions">Kalibráció</string>
+    <string name="battery_fix_recalibrate">Akkumulátor újrakalibrálása</string>
+    <string name="battery_fix_recalibrate_summary">Törli a battd adatfájljait (cc_data, cc_data_old és powerup), majd újraindítja a készüléket, hogy az akkumulátor szintje elölről legyen kiszámítva.</string>
+    <string name="battery_fix_recalibrate_confirm">Törli a battd adatfájljait és most újraindítja a készüléket? Az akkumulátor szintje a készülék újraindulása után újra kiszámításra kerül.</string>
+    <string name="battery_fix_recalibrate_done">Az adatok törölve; a készülék most újraindul a módosítások érvénybe léptetéséhez.</string>
+    <string name="battery_fix_permissions">battd jogosultságok javítása</string>
+    <string name="battery_fix_permissions_summary">Visszaállítja a battd szolgáltatás, annak binárisa és adatfájljai tulajdonosát és jogosultságait.</string>
+    <string name="battery_fix_restart">battd szolgáltatás újraindítása</string>
+    <string name="battery_fix_restart_summary">Leállítja és újraindítja a battd szolgáltatást teljes újraindítás nélkül.</string>
+    <string name="battery_fix_battstats">batterystats.bin törlése</string>
+    <string name="battery_fix_battstats_summary">Törli az Android akkumulátor-statisztikáit, majd újraindítja a készüléket, hogy a rendszer újraépítse azokat.</string>
+    <string name="battery_fix_battstats_confirm">Törli a batterystats.bin fájlt és most újraindítja a készüléket? Az Android az indítás után újraépíti az akkumulátor-statisztikákat.</string>
+    <string name="battery_fix_unsupported">A Motorola battd szolgáltatása nem található ezen a készüléken.</string>
+    <string name="battery_fix_failed">Az akkumulátor-művelet sikertelen volt.</string>
     <string name="slider_profile">Profilok</string>
     <string name="slider_statistics">CPU statisztika</string>
     <string name="slider_test_suite_settings">Tesztcsomag</string>
