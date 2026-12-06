@@ -35,6 +35,8 @@ public class AeroAdapter extends ArrayAdapter<AeroData> {
     private static class TemperatureHolder { LinearLayout rows; }
     /** Holds the container populated with battery reading rows. */
     private static class BatteryHolder { LinearLayout rows; }
+    /** Holds the title and summary of a tappable action card. */
+    private static class ActionHolder { TextView title; TextView summary; }
     /** A formatted battery value paired with the resource for its display label. */
     private static class BatteryDisplayReading {
         final int labelResourceId;
@@ -60,9 +62,19 @@ public class AeroAdapter extends ArrayAdapter<AeroData> {
         this.data = data;
     }
 
-    @Override public int getViewTypeCount() { return 8; }
+    @Override public int getViewTypeCount() { return 9; }
     @Override public int getItemViewType(int position) { return data.get(position).itemType; }
-    @Override public boolean isEnabled(int position) { return false; }
+    @Override public boolean areAllItemsEnabled() { return false; }
+
+    /**
+     * Only action cards are tappable; reading cards and section headers stay
+     * inert, exactly like the Overview list they share.
+     */
+    @Override public boolean isEnabled(int position) {
+        AeroData item = data.get(position);
+        return item != null && item.itemType == AeroData.TYPE_ACTION_CARD
+                && item.actionReading != null;
+    }
 
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
@@ -75,8 +87,36 @@ public class AeroAdapter extends ArrayAdapter<AeroData> {
             case AeroData.TYPE_CONFIGURATION_CARD: return bindConfiguration(item, convertView, parent);
             case AeroData.TYPE_SYSTEM_CARD: return bindSystem(item, convertView, parent);
             case AeroData.TYPE_BATTERY_CARD: return bindBattery(item, convertView, parent);
+            case AeroData.TYPE_ACTION_CARD: return bindAction(item, convertView, parent);
             default: return bindStandard(item, convertView, parent);
         }
+    }
+
+    /**
+     * Binds the title and summary of a tappable action card.
+     *
+     * @param item the action card data to display
+     * @param row the recycled card view, or null when a new view must be inflated
+     * @param parent the parent used to inflate a new card view
+     * @return the bound action card view
+     */
+    private View bindAction(AeroData item, View row, ViewGroup parent) {
+        ActionHolder holder;
+        if (row == null) {
+            row = inflater.inflate(R.layout.battery_fix_action_card, parent, false);
+            holder = new ActionHolder();
+            holder.title = (TextView) row.findViewById(R.id.action_title);
+            holder.summary = (TextView) row.findViewById(R.id.action_summary);
+            holder.title.setTypeface(FONT);
+            holder.summary.setTypeface(FONT);
+            row.setTag(holder);
+        } else { holder = (ActionHolder) row.getTag(); }
+        AeroData.ActionReading action = item.actionReading;
+        holder.title.setText(
+                action == null || action.title == null ? "" : action.title);
+        holder.summary.setText(
+                action == null || action.summary == null ? "" : action.summary);
+        return row;
     }
 
     private View bindSystem(AeroData item, View row, ViewGroup parent) {
@@ -284,6 +324,10 @@ public class AeroAdapter extends ArrayAdapter<AeroData> {
                     readings, R.string.battery_power_source, reading.powerSource);
             addBatteryDisplayReading(readings, R.string.battery_voltage, reading.voltage);
             addBatteryDisplayReading(readings, R.string.battery_current, reading.current);
+            addBatteryDisplayReading(
+                    readings, R.string.battery_percentage_shown, reading.shownPercentage);
+            addBatteryDisplayReading(
+                    readings, R.string.battery_percentage_actual, reading.actualPercentage);
         }
         for (int i = 0; i < readings.size(); i += 2) {
             LinearLayout pairRow = new LinearLayout(getContext());

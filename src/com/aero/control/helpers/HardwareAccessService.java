@@ -38,4 +38,6 @@ public interface HardwareAccessService {
     DynamicTunableController dynamicTunables();
 
     LegacyOverclockController legacyOverclock();
+
+    BatteryFixController batteryFix();
 }

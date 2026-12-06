@@ -17,6 +17,7 @@ public final class HardwareGateway implements HardwareAccessService {
     private final DynamicTunableController dynamicTunableController;
     private final HardwareMetricsReader hardwareMetricsReader;
     private final LegacyOverclockController legacyOverclockController;
+    private final BatteryFixController batteryFixController;
 
     HardwareGateway(RootShellSession session) {
         this.repository = new SysfsRepository(session);
@@ -33,6 +34,7 @@ public final class HardwareGateway implements HardwareAccessService {
                 new DynamicTunableController(repository, procfsRepository);
         this.hardwareMetricsReader = new HardwareMetricsReader(session);
         this.legacyOverclockController = new LegacyOverclockController(session);
+        this.batteryFixController = new BatteryFixController(session);
     }
 
     @Override
@@ -124,5 +126,11 @@ public final class HardwareGateway implements HardwareAccessService {
     @Override
     public LegacyOverclockController legacyOverclock() {
         return legacyOverclockController;
+    }
+
+    /** Returns the root-backed Motorola battd battery calibration operations. */
+    @Override
+    public BatteryFixController batteryFix() {
+        return batteryFixController;
     }
 }
