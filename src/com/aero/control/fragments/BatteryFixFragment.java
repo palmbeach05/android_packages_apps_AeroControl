@@ -3,6 +3,9 @@ package com.aero.control.fragments;
 import android.app.AlertDialog;
 import android.app.Fragment;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.BatteryManager;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -240,6 +243,7 @@ public class BatteryFixFragment extends Fragment {
             return;
         }
         final int generation = this.mViewGeneration;
+        final String shownPercentage = readSystemBatteryPercentage(activity);
         final BatteryFixController controller = AeroActivity.hardware.batteryFix();
         new Thread(new Runnable() {
             @Override // java.lang.Runnable
@@ -247,7 +251,6 @@ public class BatteryFixFragment extends Fragment {
                 final SysfsResult<String> capacity = controller.readCapacity();
                 final SysfsResult<String> status = controller.readStatus();
                 final SysfsResult<String> voltage = controller.readVoltage();
-                final SysfsResult<String> counter = controller.readChargeCounter();
                 activity.runOnUiThread(new Runnable() {
                     @Override // java.lang.Runnable
                     public void run() {
@@ -262,8 +265,7 @@ public class BatteryFixFragment extends Fragment {
                                         formatElectrical(voltage, 1000L, " mV"),
                                         null,
                                         null,
-                                        formatPercentage(counter.isSuccess()
-                                                ? counter : capacity),
+                                        shownPercentage,
                                         formatPercentage(capacity));
                         if (BatteryFixFragment.this.mAdapter != null) {
                             BatteryFixFragment.this.mAdapter.notifyDataSetChanged();
@@ -272,6 +274,25 @@ public class BatteryFixFragment extends Fragment {
                 });
             }
         }).start();
+    }
+
+    private String readSystemBatteryPercentage(AeroActivity activity) {
+        Intent batteryStatus = activity.registerReceiver(
+                null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (batteryStatus == null) {
+            return getString(R.string.unavailable);
+        }
+        int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+        String percentage = formatSystemBatteryPercentage(level, scale);
+        return percentage == null ? getString(R.string.unavailable) : percentage;
+    }
+
+    static String formatSystemBatteryPercentage(int level, int scale) {
+        if (level < 0 || scale <= 0 || level > scale) {
+            return null;
+        }
+        return Math.round(level * 100f / scale) + "%";
     }
 
     private String formatPercentage(SysfsResult<String> result) {
