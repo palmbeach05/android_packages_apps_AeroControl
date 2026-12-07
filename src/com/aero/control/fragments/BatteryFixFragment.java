@@ -23,6 +23,7 @@ import com.aero.control.helpers.SysfsResult;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Battery calibration page for Motorola devices with the "battd" daemon,
@@ -42,13 +43,16 @@ public class BatteryFixFragment extends Fragment {
     private static final int ACTION_FIX_PERMISSIONS = 2;
     private static final int ACTION_RESTART = 3;
     private static final int ACTION_DELETE_BATTERY_STATS = 4;
+    // Replaced fragments can outlive their root-shell operations.
+    private static final AtomicBoolean ACTION_RUNNING = new AtomicBoolean();
 
     private ListView mList;
     private AeroAdapter mAdapter;
     private AeroData mStatusCard;
     private final List<AeroData> mCards = new ArrayList<>();
-    private boolean mRunning;
     private volatile int mViewGeneration;
+    private boolean mConfirmationPending;
+    private AlertDialog mConfirmationDialog;
 
     @Override // android.app.Fragment
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -80,6 +84,12 @@ public class BatteryFixFragment extends Fragment {
 
     @Override // android.app.Fragment
     public void onDestroyView() {
+        this.mConfirmationPending = false;
+        if (this.mConfirmationDialog != null) {
+            AlertDialog dialog = this.mConfirmationDialog;
+            this.mConfirmationDialog = null;
+            dialog.dismiss();
+        }
         super.onDestroyView();
         this.mViewGeneration++;
         this.mAdapter = null;
@@ -119,7 +129,7 @@ public class BatteryFixFragment extends Fragment {
 
     /** Asks for confirmation, then runs the requested fix. */
     private void requestAction(final int action) {
-        if (this.mRunning) {
+        if (this.mConfirmationPending || ACTION_RUNNING.get()) {
             return;
         }
         int confirm = confirmMessage(action);
@@ -127,7 +137,7 @@ public class BatteryFixFragment extends Fragment {
             runAction(action);
             return;
         }
-        new AlertDialog.Builder(getActivity())
+        AlertDialog dialog = new AlertDialog.Builder(getActivity())
                 .setTitle(R.string.warning)
                 .setMessage(confirm)
                 .setPositiveButton(confirmButton(),
@@ -138,7 +148,19 @@ public class BatteryFixFragment extends Fragment {
                             }
                         })
                 .setNegativeButton(R.string.cancel, null)
-                .show();
+                .create();
+        this.mConfirmationPending = true;
+        this.mConfirmationDialog = dialog;
+        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override
+            public void onDismiss(DialogInterface dismissed) {
+                if (BatteryFixFragment.this.mConfirmationDialog == dismissed) {
+                    BatteryFixFragment.this.mConfirmationDialog = null;
+                    BatteryFixFragment.this.mConfirmationPending = false;
+                }
+            }
+        });
+        dialog.show();
     }
 
     private int confirmMessage(int action) {
@@ -166,21 +188,24 @@ public class BatteryFixFragment extends Fragment {
     /** Runs a fix on a background thread, then reports the outcome on the UI thread. */
     private void runAction(final int action) {
         final AeroActivity activity = (AeroActivity) getActivity();
-        if (activity == null) {
+        if (activity == null || !ACTION_RUNNING.compareAndSet(false, true)) {
             return;
         }
-        this.mRunning = true;
         final int generation = this.mViewGeneration;
         final BatteryFixController controller = AeroActivity.hardware.batteryFix();
         new Thread(new Runnable() {
             @Override // java.lang.Runnable
             public void run() {
-                final OperationResult result = perform(controller, action);
+                final OperationResult result;
+                try {
+                    result = perform(controller, action);
+                } finally {
+                    ACTION_RUNNING.set(false);
+                }
                 final int successMessage = doneMessage(action);
                 activity.runOnUiThread(new Runnable() {
                     @Override // java.lang.Runnable
                     public void run() {
-                        BatteryFixFragment.this.mRunning = false;
                         if (generation != BatteryFixFragment.this.mViewGeneration
                                 || !BatteryFixFragment.this.isAdded()) {
                             return;
