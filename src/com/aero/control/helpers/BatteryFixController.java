@@ -14,9 +14,10 @@ import java.io.File;
  * The fixes themselves are the same on 4.0-4.4 and 5.0-7.1.2; what changes
  * is how battd and its files are found and repaired:
  *
- * - The daemon's owning uid is read from /proc instead of parsed from ps
- *   output, whose columns and applet differ between toolbox (4.x) and toybox
- *   (5.0+).
+ * - The daemon's process name is only a scan hint; ownership changes and
+ *   termination require /proc to identify /system/bin/battd as its executable.
+ *   This avoids depending on ps output, whose columns and applet differ
+ *   between toolbox (4.x) and toybox (5.0+).
  * - chown takes the numeric uid, so it doesn't depend on the daemon's user
  *   name being resolvable by the app's shell.
  * - /system is remounted read-write with both the toolbox and toybox mount
@@ -187,16 +188,17 @@ public final class BatteryFixController {
      * daemon is running, because otherwise there is no uid to take it from.
      */
     public OperationResult fixPermissions() {
-        String command = "( u=; g=; for d in /proc/[0-9]*; do "
-                + "read n < \"$d/comm\" 2>/dev/null || continue; "
-                + "case \"$n\" in *battd*) ;; *) continue;; esac; "
+        String command = "( " + battdProcessIdentityFunction()
+                + "u=; g=; for d in /proc/[0-9]*; do "
+                + "battd_process \"$d\" || continue; pu=; pg=; "
                 + "while read k v; do "
                 + "case \"$k\" in "
-                + "Uid:) set -- $v; u=$1;; "
-                + "Gid:) set -- $v; g=$1;; "
+                + "Uid:) set -- $v; pu=$1;; "
+                + "Gid:) set -- $v; pg=$1;; "
                 + "esac; "
-                + "if [ -n \"$u\" ] && [ -n \"$g\" ]; then break; fi; "
-                + "done < \"$d/status\"; break; done; "
+                + "done < \"$d/status\"; "
+                + "if [ -n \"$pu\" ] && [ -n \"$pg\" ]; then "
+                + "u=$pu; g=$pg; break; fi; done; "
                 + "fixed=; "
                 + "for d in " + quote(BATTD_DIRECTORY) + " "
                 + quote(BATTD_TMP_DIRECTORY) + "; do "
@@ -249,13 +251,12 @@ public final class BatteryFixController {
      */
     public OperationResult restartBattd() {
         String service = BATTD_SERVICE;
-        String command = "( alive() { for d in /proc/[0-9]*; do "
-                + "read x < \"$d/comm\" 2>/dev/null || continue; "
-                + "if [ \"$x\" = " + service + " ]; then return 0; fi; "
+        String command = "( " + battdProcessIdentityFunction()
+                + "alive() { for d in /proc/[0-9]*; do "
+                + "battd_process \"$d\" && return 0; "
                 + "done; return 1; }; "
                 + "killd() { for d in /proc/[0-9]*; do "
-                + "read x < \"$d/comm\" 2>/dev/null || continue; "
-                + "if [ \"$x\" = " + service + " ]; then "
+                + "if battd_process \"$d\"; then "
                 + "kill \"${d#/proc/}\" 2>/dev/null || :; fi; done; }; "
                 + "if [ \"$(getprop init.svc." + service + ")\" = running ]; then "
                 + "setprop ctl.stop " + service + " >/dev/null 2>&1 "
@@ -274,6 +275,20 @@ public final class BatteryFixController {
                 + "sleep 1; i=$((i-1)); done; "
                 + "echo 'battd did not start'; exit 1 )";
         return session.executeOperation(command, SERVICE_TIMEOUT_MS);
+    }
+
+    /**
+     * Uses the process name only to narrow the scan, then checks the kernel's
+     * executable symlink. Toolbox ls supports this on Android 4.0, where
+     * readlink is not available.
+     */
+    private String battdProcessIdentityFunction() {
+        return "battd_process() { "
+                + "read n < \"$1/comm\" 2>/dev/null || return 1; "
+                + "[ \"$n\" = " + quote(BATTD_SERVICE) + " ] || return 1; "
+                + "link=$(ls -l \"$1/exe\" 2>/dev/null) || return 1; "
+                + "case \"$link\" in *' -> " + BATTD_BINARY
+                + "') return 0;; esac; return 1; }; ";
     }
 
     /** Deletes Android's battery statistics and reboots so the framework rebuilds them. */
