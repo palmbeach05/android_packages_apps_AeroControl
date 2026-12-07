@@ -473,4 +473,10 @@
     <string name="help_text_writeback">动态控制缓存数据的延迟写回。这可能会提高性能或延长电池续航时间，但可能会增加发生崩溃后数据丢失的风险。</string>
     <string name="help_text_writes_starved">因此，writes_starved 控制我们优先考虑读取而不是写入的次数。当这种情况发生 writes_starved 次时，我们会根据与读取相同的标准来分派一些写入。</string>
     <string name="help_text_vtg_level">此可调参数控制您手机的振动模块。较低的值通常意味着更柔和的振动。</string>
+    <string name="testsuite_result_title">结果</string>
+    <string name="testsuite_result_message">太棒了！您的成绩为：%1$s MFlops\n\n模式：%2$s\nCPU 数量：%3$d</string>
+    <string name="testsuite_mode_all_cpus">所有 CPU</string>
+    <string name="testsuite_mode_responsive">响应优先</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">所有 CPU（单个 CPU）</string>
+    <string name="testsuite_mode_responsive_single_cpu">响应优先（单个 CPU）</string>
 </resources>

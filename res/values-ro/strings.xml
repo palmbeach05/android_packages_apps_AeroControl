@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Controlează dinamic scrierea înapoi întârziată a datelor din cache. Acest lucru poate îmbunătăți performanța sau durata de viață a bateriei, dar poate crește riscul de pierdere a datelor după un accident.</string>
     <string name="help_text_writes_starved">Deci writes_starved controlează de câte ori dăm preferință citirilor față de scrieri. Când acest lucru a fost făcut writes_starved de numărul de ori, trimitem unele scrieri pe baza acelorași criterii ca și citirile.</string>
     <string name="help_text_vtg_level">Acest reglabil controlează modulul de vibrații al telefonului dvs. O valoare mai mică înseamnă de obicei o vibrație mai blândă.</string>
+    <string name="testsuite_result_title">Rezultat</string>
+    <string name="testsuite_result_message">Excelent! Ați obținut: %1$s MFlops\n\nMod: %2$s\nProcesoare: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Toate procesoarele</string>
+    <string name="testsuite_mode_responsive">Responsiv</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Toate procesoarele (un singur procesor)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Responsiv (un singur procesor)</string>
 </resources>

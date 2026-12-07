@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Dynamicznie kontroluje opóźnione zapisywanie danych w pamięci podręcznej. Może to poprawić wydajność lub żywotność baterii, ale może zwiększyć ryzyko utraty danych po awarii.</string>
     <string name="help_text_writes_starved">Zatem writes_starved kontroluje, ile razy preferujemy odczyty nad zapisami. Kiedy zostało to zrobione wiele razy writes_starved, wysyłamy niektóre zapisy na podstawie tych samych kryteriów, co odczyty.</string>
     <string name="help_text_vtg_level">To przestrajalne sterowanie modułem wibracyjnym Twojego telefonu. Niższa wartość zwykle oznacza łagodniejsze wibracje.</string>
+    <string name="testsuite_result_title">Wynik</string>
+    <string name="testsuite_result_message">Świetnie! Osiągnięto: %1$s MFlops\n\nTryb: %2$s\nLiczba CPU: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Wszystkie CPU</string>
+    <string name="testsuite_mode_responsive">Responsywny</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Wszystkie CPU (jeden CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Responsywny (jeden CPU)</string>
 </resources>

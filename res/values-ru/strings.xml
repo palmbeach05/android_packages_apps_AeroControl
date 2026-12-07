@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Динамически контролирует отложенную обратную запись кэшированных данных. Это может улучшить производительность или срок службы батареи, но может увеличить риск потери данных после сбоя.</string>
     <string name="help_text_writes_starved">Таким образом, writes_starved контролирует, сколько раз мы отдаем предпочтение чтению, а не записи. Когда это будет сделано write_starved определенное количество раз, мы отправим некоторые операции записи на основе тех же критериев, что и операции чтения.</string>
     <string name="help_text_vtg_level">Эта настройка управляет модулем вибрации вашего телефона. Более низкое значение обычно означает более мягкую вибрацию.</string>
+    <string name="testsuite_result_title">Результат</string>
+    <string name="testsuite_result_message">Отлично! Результат: %1$s MFlops\n\nРежим: %2$s\nПроцессоры: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Все процессоры</string>
+    <string name="testsuite_mode_responsive">Быстрый отклик</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Все процессоры (один процессор)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Быстрый отклик (один процессор)</string>
 </resources>

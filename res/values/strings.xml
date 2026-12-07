@@ -105,6 +105,12 @@
     <string name="testsuite_linpack_running_summary">Burning your CPUs...</string>
     <string name="testsuite_use_all_cpus_title">Use All CPUs</string>
     <string name="testsuite_use_all_cpus_summary">Uses all detected CPUs for the benchmark instead of leaving one free. This can reduce device responsiveness.</string>
+    <string name="testsuite_result_title">Result</string>
+    <string name="testsuite_result_message">Great! You have achieved: %1$s MFlops\n\nMode: %2$s\nCPUs: %3$d</string>
+    <string name="testsuite_mode_all_cpus">All CPUs</string>
+    <string name="testsuite_mode_responsive">Responsive</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">All CPUs (single CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Responsive (single CPU)</string>
 
     <!-- ========================================================= -->
     <!-- Overview & Live Hardware Information                      -->

@@ -110,6 +110,7 @@ public class TestSuiteFragment extends PreferenceFragment {
 
     private class RunBenchmark extends AsyncTask<Void, Void, Double> {
         AlertDialog progressDialog;
+        private String modeText;
         private final int workerCount;
         private final boolean useAllCpus;
         private final int availableProcessors;
@@ -121,16 +122,23 @@ public class TestSuiteFragment extends PreferenceFragment {
         }
 
         private String getModeText() {
-            String mode = this.useAllCpus ? "All CPUs" : "Responsive";
-            if (this.availableProcessors == 1) {
-                mode += " (single CPU)";
+            int modeResource;
+            if (this.useAllCpus) {
+                modeResource = this.availableProcessors == 1
+                        ? R.string.testsuite_mode_all_cpus_single_cpu
+                        : R.string.testsuite_mode_all_cpus;
+            } else {
+                modeResource = this.availableProcessors == 1
+                        ? R.string.testsuite_mode_responsive_single_cpu
+                        : R.string.testsuite_mode_responsive;
             }
-            return mode;
+            return TestSuiteFragment.this.getString(modeResource);
         }
 
         @Override // android.os.AsyncTask
         protected void onPreExecute() {
             super.onPreExecute();
+            this.modeText = getModeText();
             int dialogTheme = TestSuiteFragment.this.getLinpackDialogTheme();
             AlertDialog.Builder builder = dialogTheme == 0
                     ? new AlertDialog.Builder(TestSuiteFragment.this.getActivity())
@@ -187,8 +195,7 @@ public class TestSuiteFragment extends PreferenceFragment {
             for (double result : results) {
                 mflops += result;
             }
-            String modeText = getModeText();
-            Log.i(LOG_TAG, "Stopped the test. Mode: " + modeText + ", CPUs: " + this.workerCount + ", Total MFlop sum: " + mflops);
+            Log.i(LOG_TAG, "Stopped the test. Mode: " + this.modeText + ", CPUs: " + this.workerCount + ", Total MFlop sum: " + mflops);
             return Double.valueOf(mflops);
         }
 
@@ -206,8 +213,10 @@ public class TestSuiteFragment extends PreferenceFragment {
             AlertDialog.Builder builder = dialogTheme == 0
                     ? new AlertDialog.Builder(TestSuiteFragment.this.getActivity())
                     : new AlertDialog.Builder(TestSuiteFragment.this.getActivity(), dialogTheme);
-            builder.setTitle("Result");
-            builder.setMessage("Great! \nYou have achieved: \n" + result + " MFlops\n\nMode: " + getModeText() + "\nCPUs: " + this.workerCount);
+            builder.setTitle(R.string.testsuite_result_title);
+            builder.setMessage(TestSuiteFragment.this.getString(
+                    R.string.testsuite_result_message,
+                    String.valueOf(result), this.modeText, Integer.valueOf(this.workerCount)));
             builder.show();
         }
 

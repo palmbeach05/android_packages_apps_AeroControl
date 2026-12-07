@@ -473,4 +473,10 @@
     <string name="help_text_writeback">캐시된 데이터의 지연된 쓰기 저장을 동적으로 제어합니다. 이렇게 하면 성능이나 배터리 수명이 향상될 수 있지만 충돌 후 데이터 손실 위험이 높아질 수 있습니다.</string>
     <string name="help_text_writes_starved">따라서 writes_starved는 쓰기보다 읽기를 선호하는 횟수를 제어합니다. writes_starved 횟수만큼 완료되면 읽기와 동일한 기준에 따라 일부 쓰기를 전달합니다.</string>
     <string name="help_text_vtg_level">이 조정 가능 항목은 휴대폰의 진동 모듈을 제어합니다. 값이 낮을수록 일반적으로 진동이 더 약해집니다.</string>
+    <string name="testsuite_result_title">결과</string>
+    <string name="testsuite_result_message">훌륭합니다! 달성한 성능: %1$s MFlops\n\n모드: %2$s\nCPU 수: %3$d</string>
+    <string name="testsuite_mode_all_cpus">모든 CPU</string>
+    <string name="testsuite_mode_responsive">응답성 우선</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">모든 CPU (단일 CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">응답성 우선 (단일 CPU)</string>
 </resources>

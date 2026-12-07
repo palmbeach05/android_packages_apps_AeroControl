@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Controla dinámicamente la reescritura retrasada de los datos almacenados en caché. Esto puede mejorar el rendimiento o la duración de la batería, pero puede aumentar el riesgo de pérdida de datos después de un fallo.</string>
     <string name="help_text_writes_starved">Entonces writes_starved controla cuántas veces damos preferencia a las lecturas sobre las escrituras. Cuando esto se ha hecho writes_starved varias veces, enviamos algunas escrituras según los mismos criterios que las lecturas.</string>
     <string name="help_text_vtg_level">Este sintonizable controla el módulo de vibración de su teléfono. Un valor más bajo suele significar una vibración más suave.</string>
+    <string name="testsuite_result_title">Resultado</string>
+    <string name="testsuite_result_message">¡Genial! Has alcanzado: %1$s MFlops\n\nModo: %2$s\nN.º de CPU: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Todas las CPU</string>
+    <string name="testsuite_mode_responsive">Prioridad a la respuesta</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Todas las CPU (CPU única)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Prioridad a la respuesta (CPU única)</string>
 </resources>

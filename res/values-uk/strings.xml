@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Динамічно контролює затримку зворотного запису кешованих даних. Це може підвищити продуктивність або час автономної роботи, але може збільшити ризик втрати даних після збою.</string>
     <string name="help_text_writes_starved">Тож writes_starved контролює, скільки разів ми надаємо перевагу читанню над записом. Коли це було зроблено writes_starved кілька разів, ми відправляємо деякі записи на основі тих самих критеріїв, що й читання.</string>
     <string name="help_text_vtg_level">Цей параметр контролює вібраційний модуль вашого телефону. Менше значення зазвичай означає більш м’яку вібрацію.</string>
+    <string name="testsuite_result_title">Результат</string>
+    <string name="testsuite_result_message">Чудово! Результат: %1$s MFlops\n\nРежим: %2$s\nПроцесори: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Усі процесори</string>
+    <string name="testsuite_mode_responsive">Швидкий відгук</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Усі процесори (один процесор)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Швидкий відгук (один процесор)</string>
 </resources>

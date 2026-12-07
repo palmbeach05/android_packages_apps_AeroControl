@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Steuert dynamisch das verzögerte Zurückschreiben zwischengespeicherter Daten. Dies kann zwar die Leistung oder die Akkulaufzeit verbessern, aber das Risiko eines Datenverlusts nach einem Absturz erhöhen.</string>
     <string name="help_text_writes_starved">writes_starved steuert also, wie oft wir Lesevorgängen gegenüber Schreibvorgängen den Vorzug geben. Wenn dies writes_starved so oft geschehen ist, versenden wir einige Schreibvorgänge basierend auf denselben Kriterien wie Lesevorgänge.</string>
     <string name="help_text_vtg_level">Dieser einstellbare Regler steuert das Vibrationsmodul Ihres Telefons. Ein niedrigerer Wert bedeutet normalerweise eine weichere Vibration.</string>
+    <string name="testsuite_result_title">Ergebnis</string>
+    <string name="testsuite_result_message">Geschafft! Sie haben %1$s MFlops erreicht.\n\nModus: %2$s\nCPUs: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Alle CPUs</string>
+    <string name="testsuite_mode_responsive">Reaktionsschnell</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Alle CPUs (einzelne CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Reaktionsschnell (Einzel-CPU)</string>
 </resources>
