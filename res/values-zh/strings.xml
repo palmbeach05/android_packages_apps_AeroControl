@@ -473,4 +473,10 @@
     <string name="help_text_writeback">動態控制快取資料的延遲寫回。這可能會提升效能或延長電池續航時間，但可能會增加當機後資料遺失的風險。</string>
     <string name="help_text_writes_starved">因此，writes_starved 會控制我們優先考慮讀取而非寫入的次數。當此操作執行了 writes_starved 次數後，我們會根據與讀取相同的條件來分派一些寫入。</string>
     <string name="help_text_vtg_level">此可調參數控制手機的震動模組。數值越低，通常表示震動越輕。</string>
+    <string name="testsuite_result_title">結果</string>
+    <string name="testsuite_result_message">太棒了！您的成績為：%1$s MFlops\n\n模式：%2$s\nCPU 數量：%3$d</string>
+    <string name="testsuite_mode_all_cpus">所有 CPU</string>
+    <string name="testsuite_mode_responsive">流暢模式</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">所有 CPU（單一 CPU）</string>
+    <string name="testsuite_mode_responsive_single_cpu">流暢模式（單一 CPU）</string>
 </resources>

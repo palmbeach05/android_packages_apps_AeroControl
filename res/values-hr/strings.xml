@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Dinamički kontrolira odgođeno ponovno upisivanje podataka u predmemoriju. To može poboljšati performanse ili trajanje baterije, ali može povećati rizik od gubitka podataka nakon pada.</string>
     <string name="help_text_writes_starved">Dakle, writes_starved kontrolira koliko puta dajemo prednost čitanju nad pisanjem. Kada je to učinjeno writes_starved nekoliko puta, otpremamo neka pisanja na temelju istih kriterija kao i čitanja.</string>
     <string name="help_text_vtg_level">Ovaj podesivi kontrolira modul vibracije vašeg telefona. Niža vrijednost obično znači blaže vibracije.</string>
+    <string name="testsuite_result_title">Rezultat</string>
+    <string name="testsuite_result_message">Odlično! Postigli ste %1$s MFlops\n\nNačin rada: %2$s\nBroj CPU-a: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Svi CPU-i</string>
+    <string name="testsuite_mode_responsive">Odzivno</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Svi CPU-i (jedan CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Odzivno (jedan CPU)</string>
 </resources>

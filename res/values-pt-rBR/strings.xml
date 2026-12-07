@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Controla dinamicamente a escrita retardada dos dados em cache. Isso pode melhorar o desempenho ou a duração da bateria, mas pode aumentar o risco de perda de dados após uma falha.</string>
     <string name="help_text_writes_starved">Assim writes_starved controla quantas vezes damos preferência às leituras em vez das gravações. Quando isso já foi feito writes_starved número de vezes, enviamos algumas gravações com base nos mesmos critérios das leituras.</string>
     <string name="help_text_vtg_level">Esse ajuste controla o módulo de vibração do seu telefone. Um valor menor geralmente significa uma vibração mais suave.</string>
+    <string name="testsuite_result_title">Resultado</string>
+    <string name="testsuite_result_message">Ótimo! Você alcançou: %1$s MFlops\n\nModo: %2$s\nCPUs: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Todas as CPUs</string>
+    <string name="testsuite_mode_responsive">Responsivo</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Todas as CPUs (CPU única)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Responsivo (CPU única)</string>
 </resources>

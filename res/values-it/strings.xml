@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Controlla dinamicamente il writeback ritardato dei dati memorizzati nella cache. Ciò può migliorare le prestazioni o la durata della batteria, ma può aumentare il rischio di perdita di dati dopo un arresto anomalo.</string>
     <string name="help_text_writes_starved">Quindi writes_starved controlla quante volte diamo la preferenza alle letture rispetto alle scritture. Dopo aver eseguito writes_starved un numero di volte, inviamo alcune scritture in base agli stessi criteri delle letture.</string>
     <string name="help_text_vtg_level">Questo sintonizzabile controlla il modulo di vibrazione del tuo telefono. Un valore più basso solitamente significa una vibrazione più morbida.</string>
+    <string name="testsuite_result_title">Risultato</string>
+    <string name="testsuite_result_message">Ottimo! Hai raggiunto: %1$s MFlops\n\nModalità: %2$s\nCPU: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Tutte le CPU</string>
+    <string name="testsuite_mode_responsive">Reattiva</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Tutte le CPU (CPU singola)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Reattiva (CPU singola)</string>
 </resources>

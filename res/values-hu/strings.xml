@@ -473,4 +473,10 @@
     <string name="help_text_writeback">Dinamikusan szabályozza a gyorsítótárazott adatok késleltetett visszaírását. Ez javíthatja a teljesítményt vagy az akkumulátor élettartamát, de növelheti az adatvesztés kockázatát egy összeomlás után.</string>
     <string name="help_text_writes_starved">Tehát a writes_starved azt szabályozza, hogy hányszor részesítsük előnyben az olvasást az írással szemben. Ha ez megtörtént a writes_starved számú alkalommal, akkor néhány írást ugyanazon kritériumok alapján küldünk el, mint az olvasást.</string>
     <string name="help_text_vtg_level">Ez a hangolható vezérli a telefon vibrációs modulját. Az alacsonyabb érték általában lágyabb rezgést jelent.</string>
+    <string name="testsuite_result_title">Eredmény</string>
+    <string name="testsuite_result_message">Nagyszerű! Elért eredmény: %1$s MFlops\n\nMód: %2$s\nCPU-k: %3$d</string>
+    <string name="testsuite_mode_all_cpus">Összes CPU</string>
+    <string name="testsuite_mode_responsive">Reagáló</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">Összes CPU (egyetlen CPU)</string>
+    <string name="testsuite_mode_responsive_single_cpu">Reagáló (egyetlen CPU)</string>
 </resources>

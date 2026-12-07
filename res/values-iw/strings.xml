@@ -473,4 +473,10 @@
     <string name="help_text_writeback">שולט באופן דינמי בכתיבה מושהית של נתונים במטמון. זה עשוי לשפר את הביצועים או את חיי הסוללה, אבל יכול להגביר את הסיכון לאובדן נתונים לאחר קריסה.</string>
     <string name="help_text_writes_starved">אז Writes_starved שולט בכמה פעמים אנו נותנים עדיפות לקריאה על פני כתיבה. כאשר זה נעשה writes_starved מספר פעמים, אנו שולחים כמה כתבים על סמך אותם קריטריונים כמו קריאות.</string>
     <string name="help_text_vtg_level">הכוונון הזה שולט במודול הרטט של הטלפון שלך. ערך נמוך יותר פירושו בדרך כלל רטט רך יותר.</string>
+    <string name="testsuite_result_title">תוצאה</string>
+    <string name="testsuite_result_message">מצוין! השגת %1$s MFlops\n\nמצב: %2$s\nמעבדים: %3$d</string>
+    <string name="testsuite_mode_all_cpus">כל המעבדים</string>
+    <string name="testsuite_mode_responsive">תגובה מהירה</string>
+    <string name="testsuite_mode_all_cpus_single_cpu">כל המעבדים (מעבד יחיד)</string>
+    <string name="testsuite_mode_responsive_single_cpu">תגובה מהירה (מעבד יחיד)</string>
 </resources>
