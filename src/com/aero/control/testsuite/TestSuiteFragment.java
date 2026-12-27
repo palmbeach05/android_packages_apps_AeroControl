@@ -30,11 +30,11 @@ public class TestSuiteFragment extends PreferenceFragment {
     private static final long BENCHMARK_DURATION_MS = 5000L;
     private static final String PREF_USE_ALL_CPUS = "linpack_use_all_cpus";
     private static final String LOG_TAG = TestSuiteFragment.class.getName();
+    private static final AtomicBoolean sBenchmarkRunning = new AtomicBoolean(false);
 
     private ActionBar mActionBar;
     private PreferenceScreen root;
     private RunBenchmark mRunBenchmark;
-    private final AtomicBoolean mBenchmarkRunning = new AtomicBoolean(false);
 
     @Override // android.preference.PreferenceFragment, android.app.Fragment
     public void onCreate(Bundle savedInstanceState) {
@@ -64,7 +64,7 @@ public class TestSuiteFragment extends PreferenceFragment {
     }
 
     private void startBenchmark() {
-        if (!this.mBenchmarkRunning.compareAndSet(false, true)) {
+        if (!sBenchmarkRunning.compareAndSet(false, true)) {
             Log.e(LOG_TAG, "Benchmark already running, ignoring request");
             return;
         }
@@ -98,11 +98,16 @@ public class TestSuiteFragment extends PreferenceFragment {
     }
 
     private static double runWorker(Linpack lp, long targetElapsedRealtimeMs, AsyncTask<?, ?, ?> task) {
-        for (int i = 0; i < WARMUP_RUNS; i++) {
+        for (int i = 0; i < WARMUP_RUNS && !task.isCancelled()
+                && !Thread.currentThread().isInterrupted(); i++) {
             lp.run_benchmark();
         }
+        if (task.isCancelled() || Thread.currentThread().isInterrupted()) {
+            return 0.0d;
+        }
         lp.resetBenchmark();
-        while (SystemClock.elapsedRealtime() < targetElapsedRealtimeMs && !task.isCancelled()) {
+        while (SystemClock.elapsedRealtime() < targetElapsedRealtimeMs && !task.isCancelled()
+                && !Thread.currentThread().isInterrupted()) {
             lp.run_benchmark();
         }
         return lp.getMFlops();
@@ -178,17 +183,19 @@ public class TestSuiteFragment extends PreferenceFragment {
             try {
                 latch.await();
             } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
                 for (Thread worker : workers) {
                     worker.interrupt();
                 }
                 for (Thread worker : workers) {
-                    try {
-                        worker.join();
-                    } catch (InterruptedException ie) {
-                        Thread.currentThread().interrupt();
+                    while (worker.isAlive()) {
+                        try {
+                            worker.join();
+                        } catch (InterruptedException ie) {
+                            // Keep joining; restore interruption after all workers have exited.
+                        }
                     }
                 }
+                Thread.currentThread().interrupt();
                 return null;
             }
             double mflops = 0.0d;
@@ -202,7 +209,7 @@ public class TestSuiteFragment extends PreferenceFragment {
         @Override // android.os.AsyncTask
         public void onPostExecute(Double result) {
             super.onPostExecute(result);
-            TestSuiteFragment.this.mBenchmarkRunning.set(false);
+            sBenchmarkRunning.set(false);
             if (this.progressDialog != null && this.progressDialog.isShowing()) {
                 this.progressDialog.dismiss();
             }
@@ -223,7 +230,7 @@ public class TestSuiteFragment extends PreferenceFragment {
         @Override // android.os.AsyncTask
         protected void onCancelled() {
             super.onCancelled();
-            TestSuiteFragment.this.mBenchmarkRunning.set(false);
+            sBenchmarkRunning.set(false);
             if (this.progressDialog != null && this.progressDialog.isShowing()) {
                 this.progressDialog.dismiss();
             }
