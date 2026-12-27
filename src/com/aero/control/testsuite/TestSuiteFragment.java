@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.preference.Preference;
+import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
@@ -46,6 +47,18 @@ public class TestSuiteFragment extends PreferenceFragment {
         setHasOptionsMenu(true);
         addPreferencesFromResource(R.layout.testsuite_fragment);
         this.root = getPreferenceScreen();
+        if (Runtime.getRuntime().availableProcessors() <= 1) {
+            Preference useAllCpusPreference = this.root.findPreference(PREF_USE_ALL_CPUS);
+            if (useAllCpusPreference != null) {
+                PreferenceCategory category =
+                        (PreferenceCategory) this.root.findPreference("testsuite_settings");
+                if (category != null) {
+                    category.removePreference(useAllCpusPreference);
+                } else {
+                    this.root.removePreference(useAllCpusPreference);
+                }
+            }
+        }
         if (Build.VERSION.SDK_INT >= 21) {
             this.mActionBar = getActivity().getActionBar();
             this.mActionBar.setTitle(getText(R.string.slider_test_suite_settings));
