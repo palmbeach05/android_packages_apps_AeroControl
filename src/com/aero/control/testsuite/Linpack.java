@@ -1,6 +1,7 @@
 package com.aero.control.testsuite;
 
 import java.lang.reflect.Array;
+import java.util.concurrent.CancellationException;
 
 /**
  * LINPACK benchmark for measuring floating-point performance. Solves a dense
@@ -69,27 +70,33 @@ public class Linpack {
      * Runs a single iteration of the LINPACK benchmark and updates timing/MFLOPS statistics.
      */
     public void run_benchmark() {
+        checkInterrupted();
         double[][] a = this.a;
         double[] b = this.b;
         double[] x = this.x;
         int[] ipvt = this.ipvt;
         double ops = ((2.0d * ((double) 1000000)) / 3.0d) + (2.0d * ((double) 10000));
         matgen(a, 201, 100, b);
+        checkInterrupted();
         double time = second();
         dgefa(a, 201, 100, ipvt);
         dgesl(a, 201, 100, ipvt, b, 0);
+        checkInterrupted();
         double total = second() - time;
         for (int i = 0; i < 100; i++) {
+            checkInterrupted();
             x[i] = b[i];
         }
         double norma = matgen(a, 201, 100, b);
         for (int i2 = 0; i2 < 100; i2++) {
+            checkInterrupted();
             b[i2] = -b[i2];
         }
         dmxpy(100, b, 100, 201, x, a);
         double resid = 0.0d;
         double normx = 0.0d;
         for (int i3 = 0; i3 < 100; i3++) {
+            checkInterrupted();
             if (resid <= abs(b[i3])) {
                 resid = abs(b[i3]);
             }
@@ -107,10 +114,17 @@ public class Linpack {
         this.mRuns += 1.0d;
     }
 
+    private static void checkInterrupted() {
+        if (Thread.currentThread().isInterrupted()) {
+            throw new CancellationException("LINPACK benchmark interrupted");
+        }
+    }
+
     final double matgen(double[][] a, int lda, int n, double[] b) {
         int init = 1325;
         double norma = 0.0d;
         for (int i = 0; i < n; i++) {
+            checkInterrupted();
             for (int j = 0; j < n; j++) {
                 init = (init * 3125) % 65536;
                 a[j][i] = (((double) init) - 32768.0d) / 16384.0d;
@@ -120,9 +134,11 @@ public class Linpack {
             }
         }
         for (int i2 = 0; i2 < n; i2++) {
+            checkInterrupted();
             b[i2] = 0.0d;
         }
         for (int j2 = 0; j2 < n; j2++) {
+            checkInterrupted();
             for (int i3 = 0; i3 < n; i3++) {
                 b[i3] = b[i3] + a[j2][i3];
             }
@@ -135,6 +151,7 @@ public class Linpack {
         int nm1 = n - 1;
         if (nm1 >= 0) {
             for (int k = 0; k < nm1; k++) {
+                checkInterrupted();
                 double[] col_k = a[k];
                 int kp1 = k + 1;
                 int l = idamax(n - k, col_k, k, 1) + k;
@@ -174,6 +191,7 @@ public class Linpack {
                     if (k2 >= nm1) {
                         break;
                     }
+                    checkInterrupted();
                     int l = ipvt[k2];
                     double t = b[l];
                     if (l != k2) {
@@ -186,6 +204,7 @@ public class Linpack {
                 }
             }
             for (int kb = 0; kb < n; kb++) {
+                checkInterrupted();
                 int k3 = n - (kb + 1);
                 b[k3] = b[k3] / a[k3][k3];
                 double t2 = -b[k3];
@@ -194,11 +213,13 @@ public class Linpack {
             return;
         }
         for (int k4 = 0; k4 < n; k4++) {
+            checkInterrupted();
             double t3 = ddot(k4, a[k4], 0, 1, b, 0, 1);
             b[k4] = (b[k4] - t3) / a[k4][k4];
         }
         if (nm1 >= 1) {
             for (int kb2 = 1; kb2 < nm1; kb2++) {
+                checkInterrupted();
                 int k5 = n - (kb2 + 1);
                 int kp12 = k5 + 1;
                 b[k5] = b[k5] + ddot(n - kp12, a[k5], kp12, 1, b, kp12, 1);
@@ -316,6 +337,7 @@ public class Linpack {
 
     final void dmxpy(int n1, double[] y, int n2, int ldm, double[] x, double[][] m) {
         for (int j = 0; j < n2; j++) {
+            checkInterrupted();
             for (int i = 0; i < n1; i++) {
                 y[i] = y[i] + (x[j] * m[j][i]);
             }

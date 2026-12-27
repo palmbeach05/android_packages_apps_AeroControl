@@ -14,12 +14,15 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 import com.aero.control.R;
 import com.aero.control.helpers.ThemeHelper;
 
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Fragment for running CPU benchmarks using the LINPACK test. Provides options
@@ -100,13 +103,14 @@ public class TestSuiteFragment extends PreferenceFragment {
 
     private static double runWorker(Linpack lp, AsyncTask<?, ?, ?> task,
             CountDownLatch workersReady, CountDownLatch startSignal,
-            AtomicLong targetElapsedRealtimeMs) {
+            AtomicLong targetElapsedRealtimeMs, AtomicBoolean stopWorkers) {
         try {
             for (int i = 0; i < WARMUP_RUNS && !task.isCancelled()
-                    && !Thread.currentThread().isInterrupted(); i++) {
+                    && !Thread.currentThread().isInterrupted() && !stopWorkers.get(); i++) {
                 lp.run_benchmark();
             }
-            if (task.isCancelled() || Thread.currentThread().isInterrupted()) {
+            if (task.isCancelled() || Thread.currentThread().isInterrupted()
+                    || stopWorkers.get()) {
                 return 0.0d;
             }
             lp.resetBenchmark();
@@ -119,13 +123,14 @@ public class TestSuiteFragment extends PreferenceFragment {
             Thread.currentThread().interrupt();
             return 0.0d;
         }
-        if (task.isCancelled() || Thread.currentThread().isInterrupted()) {
+        if (task.isCancelled() || Thread.currentThread().isInterrupted()
+                || stopWorkers.get()) {
             return 0.0d;
         }
         long target = targetElapsedRealtimeMs.get();
         boolean measured = false;
         while (SystemClock.elapsedRealtime() < target && !task.isCancelled()
-                && !Thread.currentThread().isInterrupted()) {
+                && !Thread.currentThread().isInterrupted() && !stopWorkers.get()) {
             lp.run_benchmark();
             measured = true;
         }
@@ -138,6 +143,8 @@ public class TestSuiteFragment extends PreferenceFragment {
         private final int workerCount;
         private final boolean useAllCpus;
         private final int availableProcessors;
+        private final AtomicReference<RuntimeException> workerFailure =
+                new AtomicReference<>();
 
         private RunBenchmark(int workerCount, boolean useAllCpus, int availableProcessors) {
             this.workerCount = workerCount;
@@ -184,6 +191,7 @@ public class TestSuiteFragment extends PreferenceFragment {
             final CountDownLatch workersReady = new CountDownLatch(this.workerCount);
             final CountDownLatch startSignal = new CountDownLatch(1);
             final AtomicLong targetElapsedRealtimeMs = new AtomicLong();
+            final AtomicBoolean stopWorkers = new AtomicBoolean(false);
             final Thread[] workers = new Thread[this.workerCount];
             for (int i = 0; i < this.workerCount; i++) {
                 final int slot = i;
@@ -192,7 +200,14 @@ public class TestSuiteFragment extends PreferenceFragment {
                     public void run() {
                         try {
                             results[slot] = runWorker(new Linpack(), RunBenchmark.this,
-                                    workersReady, startSignal, targetElapsedRealtimeMs);
+                                    workersReady, startSignal, targetElapsedRealtimeMs,
+                                    stopWorkers);
+                        } catch (CancellationException e) {
+                            if (!RunBenchmark.this.isCancelled()) {
+                                recordWorkerFailure(e, stopWorkers);
+                            }
+                        } catch (RuntimeException e) {
+                            recordWorkerFailure(e, stopWorkers);
                         } finally {
                             latch.countDown();
                         }
@@ -225,12 +240,22 @@ public class TestSuiteFragment extends PreferenceFragment {
                 Thread.currentThread().interrupt();
                 return null;
             }
+            if (this.workerFailure.get() != null) {
+                return null;
+            }
             double mflops = 0.0d;
             for (double result : results) {
                 mflops += result;
             }
             Log.i(LOG_TAG, "Stopped the test. Mode: " + this.modeText + ", CPUs: " + this.workerCount + ", Total MFlop sum: " + mflops);
             return Double.valueOf(mflops);
+        }
+
+        private void recordWorkerFailure(RuntimeException failure, AtomicBoolean stopWorkers) {
+            if (this.workerFailure.compareAndSet(null, failure)) {
+                Log.e(LOG_TAG, "Linpack worker failed", failure);
+            }
+            stopWorkers.set(true);
         }
 
         @Override // android.os.AsyncTask
@@ -241,6 +266,14 @@ public class TestSuiteFragment extends PreferenceFragment {
                 this.progressDialog.dismiss();
             }
             if (!TestSuiteFragment.this.isAdded() || TestSuiteFragment.this.getActivity() == null) {
+                return;
+            }
+            if (this.workerFailure.get() != null || result == null) {
+                if (this.workerFailure.get() == null) {
+                    Log.e(LOG_TAG, "Linpack benchmark completed without a result");
+                }
+                Toast.makeText(TestSuiteFragment.this.getActivity(),
+                        R.string.hardware_operation_failed, Toast.LENGTH_LONG).show();
                 return;
             }
             int dialogTheme = TestSuiteFragment.this.getLinpackDialogTheme();
