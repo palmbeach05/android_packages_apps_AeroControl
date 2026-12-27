@@ -19,6 +19,7 @@ import com.aero.control.helpers.ThemeHelper;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Fragment for running CPU benchmarks using the LINPACK test. Provides options
@@ -97,20 +98,38 @@ public class TestSuiteFragment extends PreferenceFragment {
         super.onDestroyView();
     }
 
-    private static double runWorker(Linpack lp, long targetElapsedRealtimeMs, AsyncTask<?, ?, ?> task) {
-        for (int i = 0; i < WARMUP_RUNS && !task.isCancelled()
-                && !Thread.currentThread().isInterrupted(); i++) {
-            lp.run_benchmark();
+    private static double runWorker(Linpack lp, AsyncTask<?, ?, ?> task,
+            CountDownLatch workersReady, CountDownLatch startSignal,
+            AtomicLong targetElapsedRealtimeMs) {
+        try {
+            for (int i = 0; i < WARMUP_RUNS && !task.isCancelled()
+                    && !Thread.currentThread().isInterrupted(); i++) {
+                lp.run_benchmark();
+            }
+            if (task.isCancelled() || Thread.currentThread().isInterrupted()) {
+                return 0.0d;
+            }
+            lp.resetBenchmark();
+        } finally {
+            workersReady.countDown();
+        }
+        try {
+            startSignal.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return 0.0d;
         }
         if (task.isCancelled() || Thread.currentThread().isInterrupted()) {
             return 0.0d;
         }
-        lp.resetBenchmark();
-        while (SystemClock.elapsedRealtime() < targetElapsedRealtimeMs && !task.isCancelled()
+        long target = targetElapsedRealtimeMs.get();
+        boolean measured = false;
+        while (SystemClock.elapsedRealtime() < target && !task.isCancelled()
                 && !Thread.currentThread().isInterrupted()) {
             lp.run_benchmark();
+            measured = true;
         }
-        return lp.getMFlops();
+        return measured ? lp.getMFlops() : 0.0d;
     }
 
     private class RunBenchmark extends AsyncTask<Void, Void, Double> {
@@ -162,7 +181,9 @@ public class TestSuiteFragment extends PreferenceFragment {
         public Double doInBackground(Void... params) {
             final double[] results = new double[this.workerCount];
             final CountDownLatch latch = new CountDownLatch(this.workerCount);
-            final long targetElapsedRealtimeMs = SystemClock.elapsedRealtime() + BENCHMARK_DURATION_MS;
+            final CountDownLatch workersReady = new CountDownLatch(this.workerCount);
+            final CountDownLatch startSignal = new CountDownLatch(1);
+            final AtomicLong targetElapsedRealtimeMs = new AtomicLong();
             final Thread[] workers = new Thread[this.workerCount];
             for (int i = 0; i < this.workerCount; i++) {
                 final int slot = i;
@@ -170,7 +191,8 @@ public class TestSuiteFragment extends PreferenceFragment {
                     @Override // java.lang.Runnable
                     public void run() {
                         try {
-                            results[slot] = runWorker(new Linpack(), targetElapsedRealtimeMs, RunBenchmark.this);
+                            results[slot] = runWorker(new Linpack(), RunBenchmark.this,
+                                    workersReady, startSignal, targetElapsedRealtimeMs);
                         } finally {
                             latch.countDown();
                         }
@@ -181,8 +203,13 @@ public class TestSuiteFragment extends PreferenceFragment {
             }
             Log.e(LOG_TAG, "Running now!");
             try {
+                workersReady.await();
+                targetElapsedRealtimeMs.set(
+                        SystemClock.elapsedRealtime() + BENCHMARK_DURATION_MS);
+                startSignal.countDown();
                 latch.await();
             } catch (InterruptedException e) {
+                startSignal.countDown();
                 for (Thread worker : workers) {
                     worker.interrupt();
                 }
