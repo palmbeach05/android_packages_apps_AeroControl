@@ -31,8 +31,12 @@ public class Linpack {
      * Returns the average MFLOPS across all benchmark runs.
      *
      * @return average MFLOPS
+     * @throws IllegalStateException if no benchmark run has completed
      */
     public double getMFlops() {
+        if (this.mRuns == 0.0d) {
+            throw new IllegalStateException("No benchmark runs have completed");
+        }
         return this.mMFlops / this.mRuns;
     }
 
