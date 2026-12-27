@@ -366,12 +366,17 @@ public class settingsHelper {
         if (gpu_max != null) {
             applyGpuMaximumFrequency(gpu_max, Profile != null);
         }
-        applyGpuToggle(GpuController.Toggle.CONTROL, gpu_enb.booleanValue(), Profile != null);
-        if (!onboot || this.prefs.contains(PREF_SWEEP2WAKE)) {
+        if (BootSettingPolicy.shouldApplySavedPreference(
+                onboot, this.prefs.contains(PREF_GPU_CONTROL_ACTIVE))) {
+            applyGpuToggle(GpuController.Toggle.CONTROL, gpu_enb.booleanValue(), Profile != null);
+        }
+        if (BootSettingPolicy.shouldApplySavedPreference(
+                onboot, this.prefs.contains(PREF_SWEEP2WAKE))) {
             applyGpuToggle(GpuController.Toggle.SWEEP_TO_WAKE,
                     sweep.booleanValue(), Profile != null);
         }
-        if (!onboot || this.prefs.contains(PREF_DOUBLETAP2WAKE)) {
+        if (BootSettingPolicy.shouldApplySavedPreference(
+                onboot, this.prefs.contains(PREF_DOUBLETAP2WAKE))) {
             applyGpuToggle(GpuController.Toggle.DOUBLE_TAP_TO_WAKE,
                     doubletap.booleanValue(), Profile != null);
         }
