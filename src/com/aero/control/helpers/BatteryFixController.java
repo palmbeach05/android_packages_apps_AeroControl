@@ -85,21 +85,6 @@ public final class BatteryFixController {
         }
     }
 
-    /** Reads the battery capacity as reported by the kernel, in percent. */
-    public SysfsResult<String> readCapacity() {
-        return readBatteryValue("capacity");
-    }
-
-    /** Reads the battery charging status as reported by the kernel. */
-    public SysfsResult<String> readStatus() {
-        return readBatteryValue("status");
-    }
-
-    /** Reads the battery voltage as reported by the kernel, in microvolts. */
-    public SysfsResult<String> readVoltage() {
-        return readBatteryValue("voltage_now");
-    }
-
     /** Reads the battery status fields in one root-shell request. */
     public BatteryReadings readBatteryReadings() {
         String command = "( read_value() { value=$(cat \"$1\" 2>/dev/null) "
@@ -301,15 +286,6 @@ public final class BatteryFixController {
     private String rebootCommand() {
         return "test -x " + quote(REBOOT_BINARY) + " && ( "
                 + quote(REBOOT_BINARY) + " >/dev/null 2>&1 & )";
-    }
-
-    private SysfsResult<String> readBatteryValue(String name) {
-        String path = POWER_SUPPLY_DIRECTORY + "/" + name;
-        String output = session.execute("cat " + quote(path));
-        if (output == null || output.trim().length() == 0) {
-            return SysfsResult.failure("Unable to read " + path);
-        }
-        return SysfsResult.success(output.trim());
     }
 
     private static String quote(String value) {
