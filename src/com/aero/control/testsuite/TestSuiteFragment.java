@@ -2,6 +2,7 @@ package com.aero.control.testsuite;
 
 import android.app.ActionBar;
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -193,6 +194,12 @@ public class TestSuiteFragment extends PreferenceFragment {
                     .setTitle(R.string.testsuite_linpack_running)
                     .setView(progressView)
                     .setCancelable(false)
+                    .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            RunBenchmark.this.cancel(true);
+                        }
+                    })
                     .create();
             this.progressDialog.show();
         }
