@@ -99,7 +99,7 @@
     <string name="slider_profile">Perfiles</string>
     <string name="slider_statistics">Estadísticas de CPU</string>
     <string name="slider_test_suite_settings">Conjunto de pruebas</string>
-    <string name="testsuite_linpack_test_title">Prueba de paquete Lin</string>
+    <string name="testsuite_linpack_test_title">Prueba de Linpack</string>
     <string name="testsuite_linpack_test_summary">Ejecuta la prueba de linpack.</string>
     <string name="testsuite_linpack_running">Corriendo Linpack</string>
     <string name="testsuite_linpack_running_summary">Quemando tus CPU...</string>
