@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Dane usunięte; trwa ponowne uruchamianie, aby zastosować zmiany.</string>
     <string name="battery_fix_permissions">Napraw uprawnienia battd</string>
     <string name="battery_fix_permissions_summary">Przywraca właściciela i uprawnienia usługi battd, jej pliku binarnego oraz plików danych.</string>
+    <string name="battery_fix_permissions_partial">Przywrócono uprawnienia plików, ale nie ich właściciela, ponieważ nie udało się zidentyfikować demona battd.</string>
     <string name="battery_fix_restart">Uruchom ponownie usługę battd</string>
     <string name="battery_fix_restart_summary">Zatrzymuje i uruchamia usługę battd bez pełnego restartu urządzenia.</string>
     <string name="battery_fix_battstats">Usuń batterystats.bin</string>

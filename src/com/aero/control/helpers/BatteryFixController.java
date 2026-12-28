@@ -52,6 +52,8 @@ public final class BatteryFixController {
     private static final String REBOOT_BINARY = "/system/bin/reboot";
     private static final String BATTERY_READ_FAILURE_MARKER =
             "__AERO_BATTERY_READ_FAILED__";
+    static final String OWNERSHIP_NOT_RESTORED_MARKER =
+            "__AERO_BATTD_OWNERSHIP_NOT_RESTORED__";
 
     private static final long FILE_OPERATION_TIMEOUT_MS = 5000L;
     // The restart script can wait 10 seconds in each of three phases.
@@ -171,6 +173,7 @@ public final class BatteryFixController {
      *
      * The mode bits are always restored. Ownership is only restored when the
      * daemon is running, because otherwise there is no uid to take it from.
+     * Reports partial success when the daemon cannot be identified.
      */
     public OperationResult fixPermissions() {
         String command = "( " + battdProcessIdentityFunction()
@@ -184,6 +187,7 @@ public final class BatteryFixController {
                 + "done < \"$d/status\"; "
                 + "if [ -n \"$pu\" ] && [ -n \"$pg\" ]; then "
                 + "u=$pu; g=$pg; break; fi; done; "
+                + "partial=; [ -n \"$u\" ] || partial=1; "
                 + "fixed=; "
                 + "for d in " + quote(BATTD_DIRECTORY) + " "
                 + quote(BATTD_TMP_DIRECTORY) + "; do "
@@ -218,8 +222,20 @@ public final class BatteryFixController {
                 + "else echo 'Cannot remount /system read-only'; fi; exit 1; }; fi; "
                 + "if [ -n \"$binary_error\" ]; then echo \"$binary_error\"; exit 1; fi; "
                 + "fixed=yes; fi; "
-                + "[ -n \"$fixed\" ] || { echo 'No battd binary or data found'; exit 1; } )";
-        return session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS);
+                + "[ -n \"$fixed\" ] || { echo 'No battd binary or data found'; exit 1; }; "
+                + "[ -z \"$partial\" ] || { printf '%s\\n' "
+                + quote(OWNERSHIP_NOT_RESTORED_MARKER) + "; exit 1; } )";
+        return classifyPermissionRepairResult(
+                session.executeOperation(command, FILE_OPERATION_TIMEOUT_MS));
+    }
+
+    static OperationResult classifyPermissionRepairResult(OperationResult result) {
+        if (result.getStatus() == OperationResult.Status.FAILED
+                && result.getMessage() != null
+                && result.getMessage().contains(OWNERSHIP_NOT_RESTORED_MARKER)) {
+            return OperationResult.partial(OWNERSHIP_NOT_RESTORED_MARKER);
+        }
+        return result;
     }
 
     /**

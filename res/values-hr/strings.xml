@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Podaci su izbrisani; uređaj se sada ponovno pokreće kako bi se promjene primijenile.</string>
     <string name="battery_fix_permissions">Popravi dozvole za battd</string>
     <string name="battery_fix_permissions_summary">Vraća vlasništvo i dozvole battd usluge, njezine izvršne datoteke i datoteka podataka.</string>
+    <string name="battery_fix_permissions_partial">Dozvole datoteka su vraćene, ali vlasništvo nije jer nije bilo moguće prepoznati battd.</string>
     <string name="battery_fix_restart">Ponovno pokreni battd uslugu</string>
     <string name="battery_fix_restart_summary">Zaustavlja i ponovno pokreće battd uslugu bez potpunog ponovnog pokretanja uređaja.</string>
     <string name="battery_fix_battstats">Izbriši batterystats.bin</string>

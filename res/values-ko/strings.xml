@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">데이터가 삭제되었습니다. 변경 사항을 적용하기 위해 지금 재부팅합니다.</string>
     <string name="battery_fix_permissions">battd 권한 복구</string>
     <string name="battery_fix_permissions_summary">battd 데몬과 해당 바이너리, 데이터 파일의 소유자 및 권한을 복원합니다.</string>
+    <string name="battery_fix_permissions_partial">파일 권한은 복원했지만 battd 데몬을 식별할 수 없어 소유자는 복원하지 못했습니다.</string>
     <string name="battery_fix_restart">battd 서비스 재시작</string>
     <string name="battery_fix_restart_summary">전체 재부팅 없이 battd 데몬을 중지했다가 시작합니다.</string>
     <string name="battery_fix_battstats">batterystats.bin 삭제</string>
