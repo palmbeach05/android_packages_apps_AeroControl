@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.BatteryManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,6 +41,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * confirmation and reboots automatically; all actions run off the main thread.
  */
 public class BatteryFixFragment extends Fragment {
+    private static final long STATUS_REFRESH_INTERVAL_MS = 3000L;
     private static final int ACTION_RECALIBRATE = 1;
     private static final int ACTION_FIX_PERMISSIONS = 2;
     private static final int ACTION_RESTART = 3;
@@ -46,11 +49,25 @@ public class BatteryFixFragment extends Fragment {
     // Replaced fragments can outlive their root-shell operations.
     private static final AtomicBoolean ACTION_RUNNING = new AtomicBoolean();
 
+    private final Handler mStatusRefreshHandler = new Handler(Looper.getMainLooper());
+    private final AtomicBoolean mStatusRefreshRunning = new AtomicBoolean();
+    private final Runnable mStatusRefreshRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!BatteryFixFragment.this.mResumed) {
+                return;
+            }
+            BatteryFixFragment.this.refreshStatus();
+            BatteryFixFragment.this.mStatusRefreshHandler.postDelayed(
+                    this, STATUS_REFRESH_INTERVAL_MS);
+        }
+    };
     private ListView mList;
     private AeroAdapter mAdapter;
     private AeroData mStatusCard;
     private final List<AeroData> mCards = new ArrayList<>();
     private volatile int mViewGeneration;
+    private volatile boolean mResumed;
     private boolean mConfirmationPending;
     private AlertDialog mConfirmationDialog;
 
@@ -79,11 +96,24 @@ public class BatteryFixFragment extends Fragment {
     @Override // android.app.Fragment
     public void onResume() {
         super.onResume();
+        this.mResumed = true;
         refreshStatus();
+        this.mStatusRefreshHandler.removeCallbacks(this.mStatusRefreshRunnable);
+        this.mStatusRefreshHandler.postDelayed(
+                this.mStatusRefreshRunnable, STATUS_REFRESH_INTERVAL_MS);
+    }
+
+    @Override // android.app.Fragment
+    public void onPause() {
+        this.mResumed = false;
+        this.mStatusRefreshHandler.removeCallbacks(this.mStatusRefreshRunnable);
+        super.onPause();
     }
 
     @Override // android.app.Fragment
     public void onDestroyView() {
+        this.mResumed = false;
+        this.mStatusRefreshHandler.removeCallbacks(this.mStatusRefreshRunnable);
         this.mConfirmationPending = false;
         if (this.mConfirmationDialog != null) {
             AlertDialog dialog = this.mConfirmationDialog;
@@ -267,7 +297,8 @@ public class BatteryFixFragment extends Fragment {
     /** Reloads the live battery readings on a background thread. */
     private void refreshStatus() {
         final AeroActivity activity = (AeroActivity) getActivity();
-        if (activity == null) {
+        if (activity == null || !this.mResumed
+                || !this.mStatusRefreshRunning.compareAndSet(false, true)) {
             return;
         }
         final int generation = this.mViewGeneration;
@@ -276,15 +307,21 @@ public class BatteryFixFragment extends Fragment {
         new Thread(new Runnable() {
             @Override // java.lang.Runnable
             public void run() {
-                if (generation != BatteryFixFragment.this.mViewGeneration) {
-                    return;
+                final BatteryFixController.BatteryReadings readings;
+                try {
+                    if (generation != BatteryFixFragment.this.mViewGeneration
+                            || !BatteryFixFragment.this.mResumed) {
+                        return;
+                    }
+                    readings = controller.readBatteryReadings();
+                } finally {
+                    BatteryFixFragment.this.mStatusRefreshRunning.set(false);
                 }
-                final BatteryFixController.BatteryReadings readings =
-                        controller.readBatteryReadings();
                 activity.runOnUiThread(new Runnable() {
                     @Override // java.lang.Runnable
                     public void run() {
                         if (generation != BatteryFixFragment.this.mViewGeneration
+                                || !BatteryFixFragment.this.mResumed
                                 || BatteryFixFragment.this.mStatusCard == null) {
                             return;
                         }
