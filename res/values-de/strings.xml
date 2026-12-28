@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Daten gelöscht; Neustart wird jetzt ausgeführt, um die Änderungen zu übernehmen.</string>
     <string name="battery_fix_permissions">battd-Berechtigungen reparieren</string>
     <string name="battery_fix_permissions_summary">Stellt Besitzer und Berechtigungen des battd-Dienstes, seiner Binärdatei und seiner Datendateien wieder her.</string>
+    <string name="battery_fix_permissions_partial">Dateiberechtigungen wurden wiederhergestellt, aber der Besitzer konnte nicht wiederhergestellt werden, da der battd-Daemon nicht identifiziert werden konnte.</string>
     <string name="battery_fix_restart">battd-Dienst neu starten</string>
     <string name="battery_fix_restart_summary">Stoppt und startet den battd-Dienst, ohne das Gerät vollständig neu zu starten.</string>
     <string name="battery_fix_battstats">batterystats.bin löschen</string>

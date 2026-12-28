@@ -239,10 +239,13 @@ public class BatteryFixFragment extends Fragment {
     }
 
     /**
-     * Builds the message reported for a finished action: its success message,
-     * or the failure followed by the reason the root shell gave.
+     * Builds the message reported for a finished action, including partial
+     * success and failures reported by the root shell.
      */
     private String resultMessage(OperationResult result, int successMessage) {
+        if (result.getStatus() == OperationResult.Status.PARTIAL) {
+            return getString(R.string.battery_fix_permissions_partial);
+        }
         if (result.isSuccess()) {
             return getString(successMessage != 0
                     ? successMessage : R.string.successful);

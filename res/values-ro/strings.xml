@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Date șterse; se repornește acum pentru a aplica modificările.</string>
     <string name="battery_fix_permissions">Repară permisiunile battd</string>
     <string name="battery_fix_permissions_summary">Restabilește proprietarul și permisiunile daemonului battd, ale binarului și ale fișierelor sale de date.</string>
+    <string name="battery_fix_permissions_partial">Permisiunile fișierelor au fost restabilite, dar proprietarul nu, deoarece daemonul battd nu a putut fi identificat.</string>
     <string name="battery_fix_restart">Repornește serviciul battd</string>
     <string name="battery_fix_restart_summary">Oprește și pornește daemonul battd fără o repornire completă.</string>
     <string name="battery_fix_battstats">Șterge batterystats.bin</string>

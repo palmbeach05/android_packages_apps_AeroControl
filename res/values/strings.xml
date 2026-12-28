@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Data deleted; rebooting now to apply the changes.</string>
     <string name="battery_fix_permissions">Fix battd permissions</string>
     <string name="battery_fix_permissions_summary">Restores the ownership and permissions of the battd daemon, its binary and its data files.</string>
+    <string name="battery_fix_permissions_partial">File permissions were restored, but ownership was not restored because the battd daemon could not be identified.</string>
     <string name="battery_fix_restart">Restart battd service</string>
     <string name="battery_fix_restart_summary">Stops and starts the battd daemon without a full reboot.</string>
     <string name="battery_fix_battstats">Delete batterystats.bin</string>

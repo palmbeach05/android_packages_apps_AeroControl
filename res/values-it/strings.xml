@@ -89,6 +89,7 @@
     <string name="battery_fix_recalibrate_done">Dati eliminati; riavvio in corso per applicare le modifiche.</string>
     <string name="battery_fix_permissions">Ripara i permessi di battd</string>
     <string name="battery_fix_permissions_summary">Ripristina proprietario e permessi del demone battd, del suo binario e dei suoi file di dati.</string>
+    <string name="battery_fix_permissions_partial">I permessi dei file sono stati ripristinati, ma non la proprietà perché non è stato possibile identificare il demone battd.</string>
     <string name="battery_fix_restart">Riavvia il servizio battd</string>
     <string name="battery_fix_restart_summary">Arresta e riavvia il demone battd senza un riavvio completo.</string>
     <string name="battery_fix_battstats">Elimina batterystats.bin</string>
