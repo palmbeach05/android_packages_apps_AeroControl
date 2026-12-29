@@ -159,7 +159,14 @@ public class BatteryFixFragment extends Fragment {
 
     /** Asks for confirmation, then runs the requested fix. */
     private void requestAction(final int action) {
-        if (this.mConfirmationPending || ACTION_RUNNING.get()) {
+        if (this.mConfirmationPending) {
+            return;
+        }
+        if (ACTION_RUNNING.get()) {
+            if (getActivity() != null) {
+                Toast.makeText(getActivity(), R.string.battery_fix_action_in_progress,
+                        Toast.LENGTH_SHORT).show();
+            }
             return;
         }
         int confirm = confirmMessage(action);
@@ -218,7 +225,12 @@ public class BatteryFixFragment extends Fragment {
     /** Runs a fix on a background thread, then reports the outcome on the UI thread. */
     private void runAction(final int action) {
         final AeroActivity activity = (AeroActivity) getActivity();
-        if (activity == null || !ACTION_RUNNING.compareAndSet(false, true)) {
+        if (activity == null) {
+            return;
+        }
+        if (!ACTION_RUNNING.compareAndSet(false, true)) {
+            Toast.makeText(activity, R.string.battery_fix_action_in_progress,
+                    Toast.LENGTH_SHORT).show();
             return;
         }
         final int generation = this.mViewGeneration;

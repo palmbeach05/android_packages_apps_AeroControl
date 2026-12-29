@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">修复 battd 权限</string>
     <string name="battery_fix_permissions_summary">恢复 battd 守护进程及其二进制文件和数据文件的所有者和权限。</string>
     <string name="battery_fix_permissions_partial">文件权限已恢复，但无法识别 battd 守护进程，因此未能恢复所有者。</string>
+    <string name="battery_fix_action_in_progress">请等待当前电池操作完成。</string>
     <string name="battery_fix_restart">重启 battd 服务</string>
     <string name="battery_fix_restart_summary">停止并启动 battd 守护进程，无需完全重启设备。</string>
     <string name="battery_fix_battstats">删除 batterystats.bin</string>

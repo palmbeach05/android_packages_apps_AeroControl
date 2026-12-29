@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">修復 battd 權限</string>
     <string name="battery_fix_permissions_summary">還原 battd 常駐程式及其二進位檔與資料檔案的所有者與權限。</string>
     <string name="battery_fix_permissions_partial">檔案權限已還原，但無法識別 battd 常駐程式，因此未能還原所有者。</string>
+    <string name="battery_fix_action_in_progress">請等待目前的電池作業完成。</string>
     <string name="battery_fix_restart">重新啟動 battd 服務</string>
     <string name="battery_fix_restart_summary">停止並啟動 battd 常駐程式，無需完整重新啟動裝置。</string>
     <string name="battery_fix_battstats">刪除 batterystats.bin</string>
