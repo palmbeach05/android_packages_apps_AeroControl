@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">Réparer les permissions de battd</string>
     <string name="battery_fix_permissions_summary">Restaure le propriétaire et les permissions du démon battd, de son binaire et de ses fichiers de données.</string>
     <string name="battery_fix_permissions_partial">Les permissions des fichiers ont été restaurées, mais pas leur propriétaire, car le démon battd n’a pas pu être identifié.</string>
+    <string name="battery_fix_action_in_progress">Veuillez patienter jusqu’à la fin de l’opération de batterie en cours.</string>
     <string name="battery_fix_restart">Redémarrer le service battd</string>
     <string name="battery_fix_restart_summary">Arrête et redémarre le démon battd sans redémarrage complet.</string>
     <string name="battery_fix_battstats">Supprimer batterystats.bin</string>

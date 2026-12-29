@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">Исправить права battd</string>
     <string name="battery_fix_permissions_summary">Восстанавливает владельца и права демона battd, его исполняемого файла и файлов данных.</string>
     <string name="battery_fix_permissions_partial">Права доступа к файлам восстановлены, но владелец не восстановлен, поскольку не удалось определить демон battd.</string>
+    <string name="battery_fix_action_in_progress">Дождитесь завершения текущей операции с аккумулятором.</string>
     <string name="battery_fix_restart">Перезапустить службу battd</string>
     <string name="battery_fix_restart_summary">Останавливает и запускает демон battd без полной перезагрузки.</string>
     <string name="battery_fix_battstats">Удалить batterystats.bin</string>

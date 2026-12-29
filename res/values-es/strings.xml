@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">Reparar permisos de battd</string>
     <string name="battery_fix_permissions_summary">Restaura el propietario y los permisos del demonio battd, su binario y sus archivos de datos.</string>
     <string name="battery_fix_permissions_partial">Se restauraron los permisos de los archivos, pero no la propiedad porque no se pudo identificar el demonio battd.</string>
+    <string name="battery_fix_action_in_progress">Espera a que termine la operación de batería actual.</string>
     <string name="battery_fix_restart">Reiniciar el servicio battd</string>
     <string name="battery_fix_restart_summary">Detiene e inicia el demonio battd sin reiniciar por completo.</string>
     <string name="battery_fix_battstats">Eliminar batterystats.bin</string>

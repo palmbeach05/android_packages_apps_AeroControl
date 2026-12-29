@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">battd jogosultságok javítása</string>
     <string name="battery_fix_permissions_summary">Visszaállítja a battd szolgáltatás, annak binárisa és adatfájljai tulajdonosát és jogosultságait.</string>
     <string name="battery_fix_permissions_partial">A fájlok jogosultságai helyreálltak, de a tulajdonosuk nem, mert a battd démon nem volt azonosítható.</string>
+    <string name="battery_fix_action_in_progress">Várja meg az aktuális akkumulátorművelet befejezését.</string>
     <string name="battery_fix_restart">battd szolgáltatás újraindítása</string>
     <string name="battery_fix_restart_summary">Leállítja és újraindítja a battd szolgáltatást teljes újraindítás nélkül.</string>
     <string name="battery_fix_battstats">batterystats.bin törlése</string>

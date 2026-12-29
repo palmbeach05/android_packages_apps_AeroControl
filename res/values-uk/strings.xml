@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">Виправити дозволи battd</string>
     <string name="battery_fix_permissions_summary">Відновлює власника та дозволи демона battd, його виконуваного файлу та файлів даних.</string>
     <string name="battery_fix_permissions_partial">Дозволи файлів відновлено, але власника не відновлено, оскільки не вдалося визначити демон battd.</string>
+    <string name="battery_fix_action_in_progress">Дочекайтеся завершення поточної операції з акумулятором.</string>
     <string name="battery_fix_restart">Перезапустити службу battd</string>
     <string name="battery_fix_restart_summary">Зупиняє та запускає демон battd без повного перезавантаження.</string>
     <string name="battery_fix_battstats">Видалити batterystats.bin</string>

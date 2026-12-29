@@ -90,6 +90,7 @@
     <string name="battery_fix_permissions">תיקון הרשאות battd</string>
     <string name="battery_fix_permissions_summary">משחזר את הבעלות וההרשאות של שירות battd, קובץ ההפעלה שלו וקובצי הנתונים שלו.</string>
     <string name="battery_fix_permissions_partial">הרשאות הקבצים שוחזרו, אך הבעלות לא שוחזרה כי לא ניתן היה לזהות את תהליך battd.</string>
+    <string name="battery_fix_action_in_progress">יש להמתין עד לסיום פעולת הסוללה הנוכחית.</string>
     <string name="battery_fix_restart">הפעלה מחדש של שירות battd</string>
     <string name="battery_fix_restart_summary">עוצר ומפעיל מחדש את שירות battd ללא אתחול מלא של המכשיר.</string>
     <string name="battery_fix_battstats">מחיקת batterystats.bin</string>
