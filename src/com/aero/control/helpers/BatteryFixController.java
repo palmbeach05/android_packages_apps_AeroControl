@@ -188,13 +188,23 @@ public final class BatteryFixController {
                 + "if [ -n \"$pu\" ] && [ -n \"$pg\" ]; then "
                 + "u=$pu; g=$pg; break; fi; done; "
                 + "partial=; [ -n \"$u\" ] || partial=1; "
+                + "chown_tree() { "
+                + "[ ! -L \"$1\" ] || { echo \"Refusing to change owner through symlink $1\"; return 1; }; "
+                // Toolbox chown on Android 4.0 only accepts USER.GROUP; 4.1+
+                // and toybox accept both the dot and the colon.
+                + "owner_error=$(chown \"$u.$g\" \"$1\" 2>&1) "
+                + "|| { echo \"Cannot change owner of $1 to $u:$g: $owner_error\"; return 1; }; "
+                + "if [ -d \"$1\" ]; then "
+                + "set -- \"$1\"/* \"$1\"/.[!.]* \"$1\"/..?*; "
+                + "while [ \"$#\" -gt 0 ]; do entry=$1; shift; "
+                + "[ -e \"$entry\" ] || [ -L \"$entry\" ] || continue; "
+                + "chown_tree \"$entry\" || return 1; done; fi; }; "
                 + "fixed=; "
                 + "for d in " + quote(BATTD_DIRECTORY) + " "
                 + quote(BATTD_TMP_DIRECTORY) + "; do "
                 + "if [ -d \"$d\" ]; then "
                 + "if [ -n \"$u\" ]; then "
-                + "chown -R \"$u:$g\" \"$d\" "
-                + "|| { echo \"Cannot change the owner of $d\"; exit 1; }; fi; "
+                + "chown_tree \"$d\" || exit 1; fi; "
                 + "chmod 02770 \"$d\" "
                 + "|| { echo \"Cannot change the mode of $d\"; exit 1; }; "
                 + "fixed=yes; fi; done; "
@@ -209,8 +219,8 @@ public final class BatteryFixController {
                 + "|| { echo 'Cannot remount /system read-write'; exit 1; }; mounted=1; fi; "
                 + "binary_error=; "
                 + "if [ -n \"$u\" ]; then "
-                + "chown \"$u:$g\" " + quote(BATTD_BINARY) + " "
-                + "|| binary_error='Cannot change the owner of the battd binary'; fi; "
+                + "owner_error=$(chown \"$u.$g\" " + quote(BATTD_BINARY) + " 2>&1) "
+                + "|| binary_error=\"Cannot change the owner of the battd binary to $u:$g: $owner_error\"; fi; "
                 + "if [ -z \"$binary_error\" ]; then "
                 + "chmod 0755 " + quote(BATTD_BINARY) + " "
                 + "|| binary_error='Cannot change the mode of the battd binary'; fi; "
@@ -279,17 +289,24 @@ public final class BatteryFixController {
     }
 
     /**
-     * Uses the process name only to narrow the scan, then checks the kernel's
-     * executable symlink. Toolbox ls supports this on Android 4.0, where
-     * readlink is not available.
+     * Identifies battd by its executable path, including a removed binary, or,
+     * when battd runs through a shell wrapper, by the script argument in the
+     * command line.
+     *
+     * The executable check uses toolbox ls, which works on Android 4.0 where
+     * readlink is not available. The command line is split on its NUL
+     * separators with the shell's read; the mksh shipped on Android 4.0 lacks
+     * the -d option, so shell wrappers are only recognized from Android 4.1.
      */
     private String battdProcessIdentityFunction() {
         return "battd_process() { "
-                + "read n < \"$1/comm\" 2>/dev/null || return 1; "
-                + "[ \"$n\" = " + quote(BATTD_SERVICE) + " ] || return 1; "
+                + "n=; read n 2>/dev/null < \"$1/comm\" || :; "
                 + "link=$(ls -l \"$1/exe\" 2>/dev/null) || return 1; "
                 + "case \"$link\" in *' -> " + BATTD_BINARY
-                + "') return 0;; esac; return 1; }; ";
+                + "'|*' -> " + BATTD_BINARY + " (deleted)') return 0;; esac; "
+                + "[ \"$n\" = " + quote("sh") + " ] || return 1; "
+                + "while read -r -d '' arg; do [ \"$arg\" = " + quote(BATTD_BINARY)
+                + " ] && return 0; done 2>/dev/null < \"$1/cmdline\"; return 1; }; ";
     }
 
     /** Deletes Android's battery statistics and reboots so the framework rebuilds them. */
